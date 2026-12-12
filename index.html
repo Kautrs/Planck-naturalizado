@@ -1,23 +1,24 @@
+<!-- === PARTE 1/6: Estilos CSS + Cabecera y Controles === -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Motor Híbrido v5 — Planck Naturalizado</title>
+<title>Motor Planck e⁰ · Calculadora Dimensional & Solver Serie G</title>
 <style>
   :root {
     --bg: #0b0d10; --panel: #13171d; --panel-2: #0e1116; --border: #242c37;
     --text: #e6edf3; --muted: #7d8590; --accent: #58a6ff; --accent-soft: rgba(88, 166, 255, 0.14);
-    --green: #3fb950; --orange: #e3b341; --purple: #d2a8ff;
+    --green: #3fb950; --orange: #e3b341; --purple: #d2a8ff; --red: #f85149;
     --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); display: flex; justify-content: center; min-height: 100vh; padding: 18px 14px; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); display: flex; justify-content: center; min-height: 100vh; padding: 16px 12px; }
   .app { width: 100%; max-width: 1140px; display: flex; flex-direction: column; gap: 12px; }
-  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-  header h1 { font-size: 1.08rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-  .badge { font-family: var(--font-mono); font-size: 0.7rem; background: var(--accent-soft); color: var(--accent); padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(88, 166, 255, 0.3); }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  header h1 { font-size: 1.08rem; font-weight: 700; display: flex; align-items: center; gap: 8px; letter-spacing: 0.02em; }
+  .badge { font-family: var(--font-mono); font-size: 0.72rem; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 4px; border: 1px solid rgba(88, 166, 255, 0.3); }
   .ctrl-row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
   .ctrl-select, button.ctrl-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 7px 11px; border-radius: 7px; font-size: 0.81rem; cursor: pointer; outline: none; }
   button.ctrl-btn:hover { border-color: #384454; }
@@ -41,19 +42,18 @@
     .units-wrapper { flex-direction: column; }
     .units-row.top, .units-row.bottom { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
-  .t-btn.unit { background: #1a2029; color: var(--text); border-color: #2e3744; padding: 7px 4px; font-size: 0.9rem; width: 100%; text-align: center; }
+  .t-btn.unit { background: #1a2029; color: var(--text); border-color: #2e3744; padding: 6px 4px; font-size: 0.9rem; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .t-btn.unit:hover { border-color: var(--accent); color: var(--accent); background: #202834; }
   .workspace { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: stretch; }
   @media (max-width: 820px) { .workspace { grid-template-columns: 1fr; } }
   .pane { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
   .pane-head { background: var(--panel-2); border-bottom: 1px solid var(--border); padding: 9px 14px; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
-  #code-editor { flex: 1; min-height: 300px; background: #07090b; color: #e6edf3; border: none; font-family: var(--font-mono); font-size: 0.96rem; line-height: 1.6; padding: 14px; resize: vertical; outline: none; tab-size: 2; }
+  #code-editor { flex: 1; min-height: 300px; background: #07090b; color: #e6edf3; border: none; font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.6; padding: 14px; resize: vertical; outline: none; tab-size: 2; }
   .quick-calc-box { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; flex-direction: column; gap: 10px; }
   .quick-calc-box.active { display: flex; }
   .quick-row { display: flex; gap: 10px; align-items: center; }
   #quick-input { flex: 1; background: #07090b; color: #e6edf3; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-family: var(--font-mono); font-size: 1.05rem; outline: none; }
-  #quick-input:focus { border-color: var(--accent); }
-  .solution-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; }
+  .solution-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; max-height: 480px; overflow-y: auto; }
   .status-msg { font-family: var(--font-mono); font-size: 0.82rem; padding: 9px 12px; border-radius: 6px; background: rgba(63, 185, 80, 0.1); border: 1px solid rgba(63, 185, 80, 0.3); color: var(--green); }
   .status-msg.info { background: rgba(227, 179, 65, 0.08); border-color: rgba(227, 179, 65, 0.28); color: var(--orange); }
   table.sol-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.83rem; }
@@ -65,39 +65,44 @@
   .col-si  { color: var(--orange); }
   .param-section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: none; flex-direction: column; gap: 8px; overflow-x: auto; }
   .param-section.visible { display: flex; }
+  footer { text-align: center; font-size: 0.72rem; color: var(--muted); padding-top: 6px; }
 </style>
 </head>
 
 
+<!-- === PARTE 2/6: Cuerpo HTML · Editor, Teclados y Resultados === -->
 <body>
 <div class="app">
   <header>
-    <h1>MOTOR HÍBRIDO <span class="badge" id="sys-badge">v5 · PLANCK NATURALIZADO</span></h1>
-    <div class="ctrl-row">
-      <select id="system-select" class="ctrl-select" style="border-color:var(--accent); font-weight:600;">
-        <option value="planck" selected>⚛ Sistema: Planck e⁰ (Default)</option>
-        <option value="normal">📐 Sistema: Normal SI (EES Clásico)</option>
-      </select>
-      <select id="mode-select" class="ctrl-select">
-        <option value="editor" selected>Modo Editor (Ecuaciones / Sistemas)</option>
-        <option value="quick">4. Calculadora 1 Línea (Operación Directa)</option>
-      </select>
-      <select id="template-select" class="ctrl-select">
-        <option value="">📂 Plantillas...</option>
-        <option value="ees">1. Sistema Implícito (Estilo EES)</option>
-        <option value="matlab">2. Cálculo y Constantes (MATLAB)</option>
-        <option value="param">3. Tabla Paramétrica (Barrido)</option>
-      </select>
-      <select id="round-select" class="ctrl-select">
-        <option value="2">Redondeo: 2 dec</option>
-        <option value="3" selected>Redondeo: 3 dec</option>
-        <option value="4">Redondeo: 4 dec</option>
-        <option value="12">Exacto (12d)</option>
-      </select>
-      <button class="ctrl-btn" id="btn-clear">Limpiar</button>
-      <button class="run-btn" id="btn-run">▶ Calcular (Ctrl+Enter)</button>
-    </div>
+    <h1>MOTOR PLANCK NATURALIZADO <span class="badge" id="sys-badge">SERIE G · ESCALA e⁰</span></h1>
+    <div style="font-size:0.78rem; color:var(--muted);">Solver Implícito · Cálculo Simbólico-Numérico · Análisis Dimensional 7D</div>
   </header>
+
+  <div class="ctrl-row">
+    <select id="system-select" class="ctrl-select" style="border-color:var(--accent); font-weight:600;">
+      <option value="planck" selected>⚛ Sistema: Planck e⁰ (Default)</option>
+      <option value="normal">📐 Sistema: Normal SI (EES Clásico)</option>
+    </select>
+    <select id="mode-select" class="ctrl-select">
+      <option value="editor" selected>Modo Editor (Ecuaciones / Sistemas)</option>
+      <option value="quick">Calculadora 1 Línea (Operación Directa)</option>
+    </select>
+    <select id="template-select" class="ctrl-select">
+      <option value="">📂 Plantillas...</option>
+      <option value="ees">1. Sistema Implícito (Estilo EES)</option>
+      <option value="matlab">2. Cálculo y Constantes (MATLAB)</option>
+      <option value="param">3. Tabla Paramétrica (Barrido)</option>
+      <option value="relatividad">4. Energía Relativista (E = m·c²)</option>
+    </select>
+    <select id="round-select" class="ctrl-select">
+      <option value="2">Redondeo: 2 dec</option>
+      <option value="3" selected>Redondeo: 3 dec</option>
+      <option value="4">Redondeo: 4 dec</option>
+      <option value="12">Exacto (12d)</option>
+    </select>
+    <button class="ctrl-btn" id="btn-clear">Limpiar</button>
+    <button class="run-btn" id="btn-run">▶ Calcular (Ctrl+Enter)</button>
+  </div>
 
   <div class="session-bar">
     <div class="session-group">
@@ -129,6 +134,7 @@
       <button class="t-btn fn" data-ins="param(var, 1, 10, 5)">param()</button>
       <button class="t-btn fn" data-ins="c_luz">c_luz</button>
       <button class="t-btn fn" data-ins="g_tierra">g_tierra</button>
+      <button class="t-btn fn" data-ins="hbar">hbar</button>
     </div>
     <div class="units-wrapper">
       <span class="toolbar-label">Unidades:</span>
@@ -141,11 +147,11 @@
 
   <section class="quick-calc-box" id="quick-calc-box">
     <div class="pane-head" style="border-radius:6px;">
-      <span>MODO 4 · CALCULADORA DE 1 LÍNEA (SIN DESPEJES)</span>
+      <span>CALCULADORA DE 1 LÍNEA (OPERACIÓN DIRECTA)</span>
       <span>Presiona Enter para evaluar</span>
     </div>
     <div class="quick-row">
-      <input type="text" id="quick-input" spellcheck="false" placeholder="Ej: 10 [kg] * g_tierra * 5 [m]   o   2 [MPa] * 500 [cm³]" />
+      <input type="text" id="quick-input" spellcheck="false" placeholder="Ej: 10 [μ] * g_tierra * 5 [d]" />
       <button class="run-btn" id="btn-quick-run">Evaluar</button>
     </div>
   </section>
@@ -154,17 +160,17 @@
     <section class="pane" id="editor-pane">
       <div class="pane-head">
         <span>EDITOR DE ECUACIONES (EES / MATLAB)</span>
-        <span style="font-weight:400;">Prefijos soportados: G, M, k, c, m, u, n, p</span>
+        <span style="font-weight:400;">Prefijos: Y, Z, E, P, T, G, M, k, h, da, d, c, m, u, n, p, f</span>
       </div>
       <textarea id="code-editor" spellcheck="false" placeholder="Escribe tus ecuaciones o una operación directa aquí..."></textarea>
     </section>
-    <section class="pane" style="grid-column: auto;">
+    <section class="pane">
       <div class="pane-head">
         <span>VENTANA DE RESULTADOS (3 ESCALAS SIMULTÁNEAS)</span>
         <span id="iter-badge" style="color:var(--accent);">Listo</span>
       </div>
       <div class="solution-body" id="solution-body">
-        <div class="status-msg">Listo. Escribe tu expresión y presiona <strong>▶ Calcular</strong>.</div>
+        <div class="status-msg">Listo. Selecciona una plantilla o escribe tus ecuaciones y presiona <strong>▶ Calcular</strong>.</div>
       </div>
     </section>
   </div>
@@ -173,324 +179,490 @@
     <div style="font-size:0.8rem; color:var(--accent); font-weight:700;" id="param-title">TABLA PARAMÉTRICA</div>
     <div id="param-table-wrap"></div>
   </section>
+
+  <footer>SERIE G · MOTOR PLANCK NATURALIZADO (e⁰) · DOMINIO PÚBLICO (CC0 1.0)</footer>
 </div>
 
 
+<!-- === PARTE 3/6 BLINDADA: Constantes CODATA y Base de Datos Planck e⁰ === -->
 <script>
-let activeSystem = "planck";
-let roundDecimals = 3;
-let lastSolvedEnv = null;
+var activeSystem = "planck";
+var roundDecimals = 3;
+var lastSolvedEnv = null;
 
-const C_LIGHT = 299792458.0, H_PLANCK = 6.62607015e-34, E_CHARGE = 1.602176634e-19;
-const K_BOLTZ = 1.380649e-23, N_AVOG = 6.02214076e23, ALPHA = 0.0072973525643, G_GRAV = 6.67430e-11;
-const HBAR = H_PLANCK / (2 * Math.PI);
-const EPS0 = (E_CHARGE ** 2) / (2 * ALPHA * H_PLANCK * C_LIGHT);
+var C_LIGHT = 299792458.0;
+var H_PLANCK = 6.62607015e-34;
+var E_CHARGE = 1.602176634e-19;
+var K_BOLTZ = 1.380649e-23;
+var N_AVOG = 6.02214076e23;
+var ALPHA = 0.0072973525643;
+var G_GRAV = 6.67430e-11;
+var HBAR = H_PLANCK / (2.0 * Math.PI);
+var EPS0 = (E_CHARGE * E_CHARGE) / (2.0 * ALPHA * H_PLANCK * C_LIGHT);
 
-const ZERO_DIM = [0, 0, 0, 0, 0, 0, 0];
+var ZERO_DIM = new Array(0, 0, 0, 0, 0, 0, 0);
 
+var UNITS_DB = new Array(
+  { sym: "μ",  name: "Masa",                si: Math.sqrt((HBAR * C_LIGHT) / G_GRAV) * 1e8, siUnit: "kg", pExp: 8, dim: new Array(1,0,0,0,0,0,0) },
+  { sym: "d",  name: "Distancia",           si: Math.sqrt((HBAR * G_GRAV) / Math.pow(C_LIGHT, 3)) * 1e35, siUnit: "m", pExp: 35, dim: new Array(0,1,0,0,0,0,0) },
+  { sym: "t",  name: "Tiempo",              si: Math.sqrt((HBAR * G_GRAV) / Math.pow(C_LIGHT, 5)) * 1e44, siUnit: "s", pExp: 44, dim: new Array(0,0,1,0,0,0,0) },
+  { sym: "j",  name: "Corriente",           si: Math.sqrt((4.0 * Math.PI * EPS0 * Math.pow(C_LIGHT, 6)) / G_GRAV) * 1e-25, siUnit: "A", pExp: -25, dim: new Array(0,0,0,1,0,0,0) },
+  { sym: "θ",  name: "Temperatura",         si: (Math.sqrt((HBAR * Math.pow(C_LIGHT, 5)) / G_GRAV) / K_BOLTZ) * 1e-32, siUnit: "K", pExp: -32, dim: new Array(1,2,-2,0,0,0,0) },
+  { sym: "n",  name: "Sustancia",           si: N_AVOG * 1e-23, siUnit: "mol", pExp: 23, dim: new Array(0,0,0,0,0,0,0) },
+  { sym: "i",  name: "Intensidad Luminosa", si: ((Math.pow(C_LIGHT, 5) / G_GRAV) * 1e-52) * 683.0, siUnit: "cd", pExp: -52, dim: new Array(1,2,-3,0,0,0,0) },
+  { sym: "d²", name: "Área",                si: null, siUnit: "m²", pExp: 70, dim: new Array(0,2,0,0,0,0,0) },
+  { sym: "d³", name: "Volumen",             si: null, siUnit: "m³", pExp: 105, dim: new Array(0,3,0,0,0,0,0) },
+  { sym: "v",  name: "Velocidad",           si: null, siUnit: "m/s", pExp: -9, dim: new Array(0,1,-1,0,0,0,0) },
+  { sym: "a",  name: "Aceleración",         si: null, siUnit: "m/s²", pExp: 53, dim: new Array(0,1,-2,0,0,0,0) },
+  { sym: "c",  name: "Frecuencia",          si: null, siUnit: "Hz", pExp: 44, dim: new Array(0,0,-1,0,0,0,0) },
+  { sym: "φ",  name: "Fuerza",              si: null, siUnit: "N", pExp: 45, dim: new Array(1,1,-2,0,0,0,0) },
+  { sym: "e",  name: "Energía",             si: null, siUnit: "J", pExp: 10, dim: new Array(1,2,-2,0,0,0,0) },
+  { sym: "p",  name: "Potencia",            si: null, siUnit: "W", pExp: 54, dim: new Array(1,2,-3,0,0,0,0) },
+  { sym: "ss", name: "Presión",             si: null, siUnit: "Pa", pExp: 115, dim: new Array(1,-1,-2,0,0,0,0) },
+  { sym: "δ",  name: "Densidad",            si: null, siUnit: "kg/m³", pExp: 97, dim: new Array(1,-3,0,0,0,0,0) },
+  { sym: "q",  name: "Carga",               si: null, siUnit: "C", pExp: 18, dim: new Array(0,0,1,1,0,0,0) },
+  { sym: "u",  name: "Tensión",             si: null, siUnit: "V", pExp: -28, dim: new Array(1,2,-3,-1,0,0,0) },
+  { sym: "z",  name: "Resistencia",         si: null, siUnit: "Ω", pExp: -3, dim: new Array(1,2,-3,-2,0,0,0) },
+  { sym: "b",  name: "Magnetismo",          si: null, siUnit: "T", pExp: 53, dim: new Array(1,0,-2,-1,0,0,0) }
+);
 
-const UNITS_DB = [
-  { sym: "μ",  name: "Masa",                si: Math.sqrt((HBAR * C_LIGHT) / G_GRAV) * 1e8, siUnit: "kg", pExp: 8, dim: [1,0,0,0,0,0,0] },
-  { sym: "d",  name: "Distancia",           si: Math.sqrt((HBAR * G_GRAV) / (C_LIGHT ** 3)) * 1e35, siUnit: "m", pExp: 35, dim: [0,1,0,0,0,0,0] },
-  { sym: "t",  name: "Tiempo",              si: Math.sqrt((HBAR * G_GRAV) / (C_LIGHT ** 5)) * 1e44, siUnit: "s", pExp: 44, dim: [0,0,1,0,0,0,0] },
-  { sym: "j",  name: "Corriente",           si: Math.sqrt((4 * Math.PI * EPS0 * (C_LIGHT ** 6)) / G_GRAV) * 1e-25, siUnit: "A", pExp: -25, dim: [0,0,0,1,0,0,0] },
-  { sym: "θ",  name: "Temperatura",         si: (Math.sqrt((HBAR * (C_LIGHT ** 5)) / G_GRAV) / K_BOLTZ) * 1e-32, siUnit: "K", pExp: -32, dim: [1,2,-2,0,0,0,0] },
-  { sym: "n",  name: "Sustancia",           si: N_AVOG * 1e-23, siUnit: "mol", pExp: 23, dim: [0,0,0,0,0,0,0] },
-  { sym: "i",  name: "Intensidad Luminosa", si: (((C_LIGHT ** 5) / G_GRAV) * 1e-52) * 683, siUnit: "cd", pExp: -52, dim: [1,2,-3,0,0,0,0] },
-  { sym: "d²", name: "Área",                si: null, siUnit: "m²", pExp: 70, dim: [0,2,0,0,0,0,0] },
-  { sym: "d³", name: "Volumen",             si: null, siUnit: "m³", pExp: 105, dim: [0,3,0,0,0,0,0] },
-  { sym: "v",  name: "Velocidad",           si: null, siUnit: "m/s", pExp: -9, dim: [0,1,-1,0,0,0,0] },
-  { sym: "a",  name: "Aceleración",         si: null, siUnit: "m/s²", pExp: 53, dim: [0,1,-2,0,0,0,0] },
-  { sym: "c",  name: "Frecuencia",          si: null, siUnit: "Hz", pExp: 44, dim: [0,0,-1,0,0,0,0] },
-  { sym: "φ",  name: "Fuerza",              si: null, siUnit: "N", pExp: 45, dim: [1,1,-2,0,0,0,0] },
-  { sym: "e",  name: "Energía",             si: null, siUnit: "J", pExp: 10, dim: [1,2,-2,0,0,0,0] },
-  { sym: "p",  name: "Potencia",            si: null, siUnit: "W", pExp: 54, dim: [1,2,-3,0,0,0,0] },
-  { sym: "ss", name: "Presión",             si: null, siUnit: "Pa", pExp: 115, dim: [1,-1,-2,0,0,0,0] },
-  { sym: "δ",  name: "Densidad",            si: null, siUnit: "kg/m³", pExp: 97, dim: [1,-3,0,0,0,0,0] },
-  { sym: "q",  name: "Carga",               si: null, siUnit: "C", pExp: 18, dim: [0,0,1,1,0,0,0] },
-  { sym: "u",  name: "Tensión",             si: null, siUnit: "V", pExp: -28, dim: [1,2,-3,-1,0,0,0] },
-  { sym: "z",  name: "Resistencia",         si: null, siUnit: "Ω", pExp: -3, dim: [1,2,-3,-2,0,0,0] },
-  { sym: "b",  name: "Magnetismo",          si: null, siUnit: "T", pExp: 53, dim: [1,0,-2,-1,0,0,0] }
-];
+var U = {};
+for (var idxU = 0; idxU < UNITS_DB.length; idxU++) {
+  U[UNITS_DB[idxU].sym] = UNITS_DB[idxU];
+}
+U["d²"].si = Math.pow(U["d"].si, 2);
+U["d³"].si = Math.pow(U["d"].si, 3);
+U["v"].si  = U["d"].si / U["t"].si;
+U["a"].si  = U["d"].si / Math.pow(U["t"].si, 2);
+U["c"].si  = 1.0 / U["t"].si;
+U["φ"].si  = (U["μ"].si * U["d"].si) / Math.pow(U["t"].si, 2);
+U["e"].si  = (U["μ"].si * Math.pow(U["d"].si, 2)) / Math.pow(U["t"].si, 2);
+U["p"].si  = U["e"].si / U["t"].si;
+U["ss"].si = U["φ"].si / U["d²"].si;
+U["δ"].si  = U["μ"].si / U["d³"].si;
+U["q"].si  = (U["j"].si * U["t"].si) * 1e-1;
+U["u"].si  = U["e"].si / U["q"].si;
+U["z"].si  = U["u"].si / U["j"].si;
+U["b"].si  = (U["φ"].si / (U["j"].si * U["d"].si)) * 1e1;
 
-const U = {};
-UNITS_DB.forEach(item => { U[item.sym] = item; });
-U["d²"].si = U["d"].si ** 2; U["d³"].si = U["d"].si ** 3;
-U["v"].si  = U["d"].si / U["t"].si; U["a"].si = U["d"].si / (U["t"].si ** 2);
-U["c"].si  = 1 / U["t"].si; U["φ"].si = (U["μ"].si * U["d"].si) / (U["t"].si ** 2);
-U["e"].si  = (U["μ"].si * (U["d"].si ** 2)) / (U["t"].si ** 2); U["p"].si = U["e"].si / U["t"].si;
-U["ss"].si = U["φ"].si / U["d²"].si; U["δ"].si = U["μ"].si / U["d³"].si;
-U["q"].si  = (U["j"].si * U["t"].si) * 1e-1; U["u"].si = U["e"].si / U["q"].si;
-U["z"].si  = U["u"].si / U["j"].si; U["b"].si = (U["φ"].si / (U["j"].si * U["d"].si)) * 1e1;
-
-
-const SI_UNIT_MAP = {
-  "kg": { sym: "μ", factorToNat: 1 / U["μ"].si }, "g": { sym: "μ", factorToNat: 1e-3 / U["μ"].si },
-  "m": { sym: "d", factorToNat: 1 / U["d"].si }, "s": { sym: "t", factorToNat: 1 / U["t"].si },
-  "min": { sym: "t", factorToNat: 60 / U["t"].si }, "h": { sym: "t", factorToNat: 3600 / U["t"].si },
-  "A": { sym: "j", factorToNat: 1 / U["j"].si }, "K": { sym: "θ", factorToNat: 1 / U["θ"].si },
-  "mol": { sym: "n", factorToNat: 1 / U["n"].si },
-  "cd": { sym: "i", factorToNat: 1 / U["i"].si },
-  "lm": { sym: "i", factorToNat: 1 / U["i"].si },
-  "m2": { sym: "d²", factorToNat: 1 / U["d²"].si }, "m²": { sym: "d²", factorToNat: 1 / U["d²"].si },
-  "m3": { sym: "d³", factorToNat: 1 / U["d³"].si }, "m³": { sym: "d³", factorToNat: 1 / U["d³"].si },
-  "m/s": { sym: "v", factorToNat: 1 / U["v"].si }, "km/h": { sym: "v", factorToNat: (1000/3600) / U["v"].si },
-  "m/s2": { sym: "a", factorToNat: 1 / U["a"].si }, "m/s²": { sym: "a", factorToNat: 1 / U["a"].si },
-  "Hz": { sym: "c", factorToNat: 1 / U["c"].si }, "N": { sym: "φ", factorToNat: 1 / U["φ"].si },
-  "J": { sym: "e", factorToNat: 1 / U["e"].si }, "W": { sym: "p", factorToNat: 1 / U["p"].si },
-  "Pa": { sym: "ss", factorToNat: 1 / U["ss"].si },
-  "kg/m3": { sym: "δ", factorToNat: 1 / U["δ"].si }, "kg/m³": { sym: "δ", factorToNat: 1 / U["δ"].si },
-  "g/m3":  { sym: "δ", factorToNat: 1e3 / U["δ"].si }, "g/m³": { sym: "δ", factorToNat: 1e3 / U["δ"].si },
-  "C": { sym: "q", factorToNat: 1 / U["q"].si }, "V": { sym: "u", factorToNat: 1 / U["u"].si },
-  "Ω": { sym: "z", factorToNat: 1 / U["z"].si }, "ohm": { sym: "z", factorToNat: 1 / U["z"].si },
-  "T": { sym: "b", factorToNat: 1 / U["b"].si }
+var SI_UNIT_MAP = {
+  "kg": { sym: "μ", factorToNat: 1.0 / U["μ"].si },
+  "g": { sym: "μ", factorToNat: 1e-3 / U["μ"].si },
+  "m": { sym: "d", factorToNat: 1.0 / U["d"].si },
+  "s": { sym: "t", factorToNat: 1.0 / U["t"].si },
+  "min": { sym: "t", factorToNat: 60.0 / U["t"].si },
+  "h": { sym: "t", factorToNat: 3600.0 / U["t"].si },
+  "A": { sym: "j", factorToNat: 1.0 / U["j"].si },
+  "K": { sym: "θ", factorToNat: 1.0 / U["θ"].si },
+  "mol": { sym: "n", factorToNat: 1.0 / U["n"].si },
+  "cd": { sym: "i", factorToNat: 1.0 / U["i"].si },
+  "lm": { sym: "i", factorToNat: 1.0 / U["i"].si },
+  "m2": { sym: "d²", factorToNat: 1.0 / U["d²"].si },
+  "m²": { sym: "d²", factorToNat: 1.0 / U["d²"].si },
+  "m3": { sym: "d³", factorToNat: 1.0 / U["d³"].si },
+  "m³": { sym: "d³", factorToNat: 1.0 / U["d³"].si },
+  "m/s": { sym: "v", factorToNat: 1.0 / U["v"].si },
+  "km/h": { sym: "v", factorToNat: (1000.0 / 3600.0) / U["v"].si },
+  "m/s2": { sym: "a", factorToNat: 1.0 / U["a"].si },
+  "m/s²": { sym: "a", factorToNat: 1.0 / U["a"].si },
+  "Hz": { sym: "c", factorToNat: 1.0 / U["c"].si },
+  "N": { sym: "φ", factorToNat: 1.0 / U["φ"].si },
+  "J": { sym: "e", factorToNat: 1.0 / U["e"].si },
+  "W": { sym: "p", factorToNat: 1.0 / U["p"].si },
+  "Pa": { sym: "ss", factorToNat: 1.0 / U["ss"].si },
+  "kg/m3": { sym: "δ", factorToNat: 1.0 / U["δ"].si },
+  "kg/m³": { sym: "δ", factorToNat: 1.0 / U["δ"].si },
+  "g/m3": { sym: "δ", factorToNat: 1e3 / U["δ"].si },
+  "g/m³": { sym: "δ", factorToNat: 1e3 / U["δ"].si },
+  "C": { sym: "q", factorToNat: 1.0 / U["q"].si },
+  "V": { sym: "u", factorToNat: 1.0 / U["u"].si },
+  "Ω": { sym: "z", factorToNat: 1.0 / U["z"].si },
+  "ohm": { sym: "z", factorToNat: 1.0 / U["z"].si },
+  "T": { sym: "b", factorToNat: 1.0 / U["b"].si }
 };
 
-const METRIC_PREFIXES = {
+var METRIC_PREFIXES = {
   "Y": 1e24, "Z": 1e21, "E": 1e18, "P": 1e15, "T": 1e12, "G": 1e9, "M": 1e6,
   "k": 1e3, "h": 1e2, "da": 1e1, "d": 1e-1, "c": 1e-2, "m": 1e-3,
   "u": 1e-6, "µ": 1e-6, "n": 1e-9, "p": 1e-12, "f": 1e-15, "a": 1e-18, "z": 1e-21, "y": 1e-24
 };
 
-function getActiveDim(unitObj) {
-  if (activeSystem === "normal") {
-    if (unitObj.sym === "θ") return [0, 0, 0, 0, 1, 0, 0];
-    if (unitObj.sym === "n") return [0, 0, 0, 0, 0, 1, 0];
-    if (unitObj.sym === "i") return [0, 0, 0, 0, 0, 0, 1];
-  }
-  return [...unitObj.dim];
+function cloneDim(d) {
+  return new Array(d[0], d[1], d[2], d[3], d[4], d[5], d[6]);
 }
 
+function getActiveDim(unitObj) {
+  if (activeSystem === "normal") {
+    if (unitObj.sym === "θ") return new Array(0, 0, 0, 0, 1, 0, 0);
+    if (unitObj.sym === "n") return new Array(0, 0, 0, 0, 0, 1, 0);
+    if (unitObj.sym === "i") return new Array(0, 0, 0, 0, 0, 0, 1);
+  }
+  return cloneDim(unitObj.dim);
+}
 
 function getActiveBuiltinConsts() {
   if (activeSystem === "planck") {
     return {
-      "c_luz":    { v: 1e9, d: [...U["v"].dim] },
-      "g_tierra": { v: 9.80665 / U["a"].si, d: [...U["a"].dim] },
-      "hbar":     { v: 1.0, d: [1, 2, -1, 0, 0, 0, 0] },
-      "K_cd":     { v: 683.0, d: [...ZERO_DIM] },
-      "pi":       { v: Math.PI, d: [...ZERO_DIM] }
+      "c_luz":    { v: 1e9, d: cloneDim(U["v"].dim) },
+      "g_tierra": { v: 9.80665 / U["a"].si, d: cloneDim(U["a"].dim) },
+      "hbar":     { v: 1.0, d: new Array(1, 2, -1, 0, 0, 0, 0) },
+      "K_cd":     { v: 683.0, d: cloneDim(ZERO_DIM) },
+      "pi":       { v: Math.PI, d: cloneDim(ZERO_DIM) }
     };
   }
   return {
-    "c_luz":    { v: C_LIGHT / U["v"].si, d: [...U["v"].dim] },
-    "g_tierra": { v: 9.80665 / U["a"].si, d: [...U["a"].dim] },
-    "R_gas":    { v: 8.314462618 / U["e"].si, d: [1, 2, -2, 0, -1, -1, 0] },
-    "k_boltz":  { v: K_BOLTZ / U["e"].si, d: [1, 2, -2, 0, -1, 0, 0] },
-    "K_cd":     { v: 683.0, d: [-1, -2, 3, 0, 0, 0, 1] },
-    "pi":       { v: Math.PI, d: [...ZERO_DIM] }
+    "c_luz":    { v: C_LIGHT / U["v"].si, d: cloneDim(U["v"].dim) },
+    "g_tierra": { v: 9.80665 / U["a"].si, d: cloneDim(U["a"].dim) },
+    "R_gas":    { v: 8.314462618 / U["e"].si, d: new Array(1, 2, -2, 0, -1, -1, 0) },
+    "k_boltz":  { v: K_BOLTZ / U["e"].si, d: new Array(1, 2, -2, 0, -1, 0, 0) },
+    "K_cd":     { v: 683.0, d: new Array(-1, -2, 3, 0, 0, 0, 1) },
+    "pi":       { v: Math.PI, d: cloneDim(ZERO_DIM) }
   };
 }
 
 
-const dimEq = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1e-7);
-const addDim = (a, b, s = 1) => a.map((v, i) => v + s * b[i]);
-const mulDim = (a, f) => a.map(v => v * f);
+<!-- === PARTE 4/8: Álgebra Dimensional y Resolutor de Unidades === -->
+function dimEq(a, b) {
+  for (var i = 0; i < 7; i++) {
+    if (Math.abs(a[i] - b[i]) >= 1e-7) return false;
+  }
+  return true;
+}
+
+function addDim(a, b, s) {
+  if (s === undefined) s = 1;
+  var res = new Array();
+  for (var i = 0; i < 7; i++) res.push(a[i] + s * b[i]);
+  return res;
+}
+
+function mulDim(a, f) {
+  var res = new Array();
+  for (var i = 0; i < 7; i++) res.push(a[i] * f);
+  return res;
+}
+
+function isZeroDim(d) {
+  for (var i = 0; i < 7; i++) {
+    if (Math.abs(d[i]) >= 1e-7) return false;
+  }
+  return true;
+}
+
+function getSortedPrefixes() {
+  var keys = new Array();
+  for (var k in METRIC_PREFIXES) {
+    if (METRIC_PREFIXES.hasOwnProperty(k)) keys.push(k);
+  }
+  keys.sort(function(a, b) { return b.length - a.length; });
+  return keys;
+}
 
 function resolveSingleUnit(uRaw) {
-  const sortedPrefixes = Object.keys(METRIC_PREFIXES).sort((a, b) => b.length - a.length);
+  var sortedPrefixes = getSortedPrefixes();
+  var i, pfx, base;
+
   if (activeSystem === "planck") {
     if (U[uRaw]) return { v: 1.0, d: getActiveDim(U[uRaw]) };
-    for (const pfx of sortedPrefixes) {
-      if (uRaw.startsWith(pfx) && uRaw.length > pfx.length) {
-        const base = uRaw.slice(pfx.length);
+    for (i = 0; i < sortedPrefixes.length; i++) {
+      pfx = sortedPrefixes[i];
+      if (uRaw.indexOf(pfx) === 0 && uRaw.length > pfx.length) {
+        base = uRaw.slice(pfx.length);
         if (U[base]) return { v: METRIC_PREFIXES[pfx], d: getActiveDim(U[base]) };
       }
     }
-    throw new Error(`Modo Planck activo: unidad [${uRaw}] no reconocida.`);
+    throw new Error("Modo Planck activo: unidad [" + uRaw + "] no reconocida.");
   }
+
   if (SI_UNIT_MAP[uRaw]) {
-    const mp = SI_UNIT_MAP[uRaw];
+    var mp = SI_UNIT_MAP[uRaw];
     return { v: mp.factorToNat, d: getActiveDim(U[mp.sym]) };
   }
-  for (const pfx of sortedPrefixes) {
-    if (uRaw.startsWith(pfx) && uRaw.length > pfx.length) {
-      const base = uRaw.slice(pfx.length);
+  for (i = 0; i < sortedPrefixes.length; i++) {
+    pfx = sortedPrefixes[i];
+    if (uRaw.indexOf(pfx) === 0 && uRaw.length > pfx.length) {
+      base = uRaw.slice(pfx.length);
       if (SI_UNIT_MAP[base]) {
-        const mp = SI_UNIT_MAP[base];
-        let power = 1;
-        if (base.endsWith("²") || base.endsWith("2")) power = 2;
-        else if (base.endsWith("³") || base.endsWith("3")) power = 3;
-        return { v: (METRIC_PREFIXES[pfx] ** power) * mp.factorToNat, d: getActiveDim(U[mp.sym]) };
+        var mp2 = SI_UNIT_MAP[base];
+        var power = 1;
+        if (base.slice(-1) === "²" || base.slice(-1) === "2") power = 2;
+        else if (base.slice(-1) === "³" || base.slice(-1) === "3") power = 3;
+        return { v: Math.pow(METRIC_PREFIXES[pfx], power) * mp2.factorToNat, d: getActiveDim(U[mp2.sym]) };
       }
     }
   }
-  throw new Error(`Modo Normal SI activo: unidad [${uRaw}] no reconocida.`);
+  throw new Error("Modo Normal SI activo: unidad [" + uRaw + "] no reconocida.");
 }
 
 function resolveUnitToken(raw) {
-  const clean = raw.trim().replace(/²/g, "^2").replace(/³/g, "^3").replace(/·/g, "*");
+  var clean = raw.replace(/^\s+|\s+$/g, "").replace(/²/g, "^2").replace(/³/g, "^3").replace(/·/g, "*");
   if (!clean) throw new Error("Corchete de unidad vacío [].");
-  const directCheck = clean.replace(/\^2/g, "²").replace(/\^3/g, "³");
+  var directCheck = clean.replace(/\^2/g, "²").replace(/\^3/g, "³");
   if ((activeSystem === "planck" && U[directCheck]) || (activeSystem === "normal" && SI_UNIT_MAP[directCheck])) {
     return resolveSingleUnit(directCheck);
   }
-  const parts = clean.split(/([*/])/);
-  let totalV = 1.0, totalD = [...ZERO_DIM], isDiv = false;
-  for (const part of parts) {
-    const token = part.trim();
+  var parts = clean.split(/([*/])/);
+  var totalV = 1.0;
+  var totalD = cloneDim(ZERO_DIM);
+  var isDiv = false;
+
+  for (var i = 0; i < parts.length; i++) {
+    var token = parts[i].replace(/^\s+|\s+$/g, "");
     if (!token) continue;
     if (token === "*") { isDiv = false; continue; }
     if (token === "/") { isDiv = true; continue; }
-    const expMatch = token.match(/^([a-zA-Z_μθφδΩ]+)\^([+-]?\d+(?:\.\d+)?)$/);
-    let baseUnit = token, power = 1;
-    if (expMatch) { baseUnit = expMatch[1]; power = parseFloat(expMatch[2]); }
-    const uData = resolveSingleUnit(baseUnit);
-    const finalPower = isDiv ? -power : power;
-    totalV *= (uData.v ** finalPower);
+    var expMatch = token.match(/^([a-zA-Z_μθφδΩ]+)\^([+-]?\d+(?:\.\d+)?)$/);
+    var baseUnit = token;
+    var power = 1;
+    if (expMatch) {
+      baseUnit = expMatch[1];
+      power = parseFloat(expMatch[2]);
+    }
+    var uData = resolveSingleUnit(baseUnit);
+    var finalPower = isDiv ? -power : power;
+    totalV *= Math.pow(uData.v, finalPower);
     totalD = addDim(totalD, uData.d, finalPower);
   }
   return { v: totalV, d: totalD };
 }
 
 function identifyDimension(dim) {
-  if (dim.every(v => Math.abs(v) < 1e-7)) return { sym: "", name: "Adimensional", siFactor: 1, siUnit: "", pExp: 0 };
-  for (const item of UNITS_DB) {
-    if (dimEq(dim, getActiveDim(item))) return { sym: item.sym, name: item.name, siFactor: item.si, siUnit: item.siUnit, pExp: item.pExp };
-  }
-  const bSyms = ["μ", "d", "t", "j", "θ", "n", "i"], bSI = ["kg", "m", "s", "A", "K", "mol", "cd"], bPExp = [8, 35, 44, -25, -32, 23, -52];
-  let symP = [], siP = [], siFactor = 1, pExpTotal = 0;
-  dim.forEach((exp, i) => {
-    if (Math.abs(exp) > 1e-7) {
-      siFactor *= (U[bSyms[i]].si ** exp);
-      pExpTotal += bPExp[i] * exp;
-      const eStr = exp === 1 ? "" : (exp === 2 ? "²" : (exp === 3 ? "³" : `^${Number(exp.toFixed(3))}`));
-      symP.push(`${bSyms[i]}${eStr}`);
-      siP.push(`${bSI[i]}${exp === 1 ? "" : `^${Number(exp.toFixed(3))}`}`);
+  if (isZeroDim(dim)) return { sym: "", name: "Adimensional", siFactor: 1, siUnit: "", pExp: 0 };
+  for (var i = 0; i < UNITS_DB.length; i++) {
+    if (dimEq(dim, getActiveDim(UNITS_DB[i]))) {
+      return {
+        sym: UNITS_DB[i].sym,
+        name: UNITS_DB[i].name,
+        siFactor: UNITS_DB[i].si,
+        siUnit: UNITS_DB[i].siUnit,
+        pExp: UNITS_DB[i].pExp
+      };
     }
-  });
-  return { sym: symP.join("·"), name: "Magnitud Compuesta", siFactor, siUnit: siP.join("·"), pExp: Math.round(pExpTotal) };
+  }
+  var bSyms = new Array("μ", "d", "t", "j", "θ", "n", "i");
+  var bSI = new Array("kg", "m", "s", "A", "K", "mol", "cd");
+  var bPExp = new Array(8, 35, 44, -25, -32, 23, -52);
+  var symP = new Array(), siP = new Array(), siFactor = 1, pExpTotal = 0;
+
+  for (var j = 0; j < dim.length; j++) {
+    var exp = dim[j];
+    if (Math.abs(exp) > 1e-7) {
+      siFactor *= Math.pow(U[bSyms[j]].si, exp);
+      pExpTotal += bPExp[j] * exp;
+      var eStr = exp === 1 ? "" : (exp === 2 ? "²" : (exp === 3 ? "³" : "^" + Number(exp.toFixed(3))));
+      symP.push(bSyms[j] + eStr);
+      siP.push(bSI[j] + (exp === 1 ? "" : "^" + Number(exp.toFixed(3))));
+    }
+  }
+  return {
+    sym: symP.join("·"),
+    name: "Magnitud Compuesta",
+    siFactor: siFactor,
+    siUnit: siP.join("·"),
+    pExp: Math.round(pExpTotal)
+  };
 }
 
 
+<!-- === PARTE 5/8: Evaluador de Derivadas e Integrales === -->
+function cloneEnv(env) {
+  var copy = {};
+  for (var k in env) {
+    if (env.hasOwnProperty(k)) copy[k] = { v: env[k].v, d: cloneDim(env[k].d) };
+  }
+  return copy;
+}
+
 function splitCallArgs(str) {
-  let args = [], cur = "", depth = 0, inBracket = false;
-  for (let ch of str) {
+  var args = new Array(), cur = "", depth = 0, inBracket = false;
+  for (var i = 0; i < str.length; i++) {
+    var ch = str.charAt(i);
     if (ch === "[") inBracket = true;
     else if (ch === "]") inBracket = false;
     else if (!inBracket) {
       if (ch === "(") depth++;
       else if (ch === ")") depth--;
     }
-    if (ch === "," && depth === 0 && !inBracket) { args.push(cur.trim()); cur = ""; }
-    else cur += ch;
+    if (ch === "," && depth === 0 && !inBracket) {
+      args.push(cur.replace(/^\s+|\s+$/g, ""));
+      cur = "";
+    } else {
+      cur += ch;
+    }
   }
-  if (cur.trim()) args.push(cur.trim());
+  if (cur.replace(/^\s+|\s+$/g, "")) args.push(cur.replace(/^\s+|\s+$/g, ""));
   return args;
 }
 
 function replaceFuncCalls(expr, fnName, handler) {
-  let idx;
+  var idx;
   while ((idx = expr.indexOf(fnName + "(")) !== -1) {
-    let startArgs = idx + fnName.length + 1, depth = 1, inBracket = false, endIdx = -1;
-    for (let i = startArgs; i < expr.length; i++) {
-      const ch = expr[i];
+    var startArgs = idx + fnName.length + 1;
+    var depth = 1, inBracket = false, endIdx = -1;
+    for (var i = startArgs; i < expr.length; i++) {
+      var ch = expr.charAt(i);
       if (ch === "[") inBracket = true;
       else if (ch === "]") inBracket = false;
       else if (!inBracket) {
         if (ch === "(") depth++;
-        else if (ch === ")") { depth--; if (depth === 0) { endIdx = i; break; } }
+        else if (ch === ")") {
+          depth--;
+          if (depth === 0) { endIdx = i; break; }
+        }
       }
     }
-    if (endIdx === -1) throw new Error(`Paréntesis sin cerrar en ${fnName}()`);
-    const replacement = handler(splitCallArgs(expr.slice(startArgs, endIdx)));
+    if (endIdx === -1) throw new Error("Paréntesis sin cerrar en " + fnName + "()");
+    var replacement = handler(splitCallArgs(expr.slice(startArgs, endIdx)));
     expr = expr.slice(0, idx) + replacement + expr.slice(endIdx + 1);
   }
   return expr;
 }
 
-function evalMathExpr(rawExpr, env = {}) {
-  let expr = rawExpr.trim().replace(/²/g, "^2").replace(/³/g, "^3").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+function evalMathExpr(rawExpr, env) {
+  if (!env) env = {};
+  var expr = rawExpr.replace(/^\s+|\s+$/g, "")
+    .replace(/²/g, "^2").replace(/³/g, "^3")
+    .replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   if (!expr) throw new Error("Expresión vacía.");
 
-  expr = replaceFuncCalls(expr, "deriv", (args) => {
+  expr = replaceFuncCalls(expr, "deriv", function(args) {
     if (args.length !== 3) throw new Error("deriv() requiere 3 argumentos: deriv(expr, var, punto)");
-    const [fnStr, vName, ptStr] = args, ptObj = evalMathExpr(ptStr, env), vObj = env[vName] || { v: ptObj.v, d: ptObj.d };
-    const h = Math.max(1e-6, Math.abs(ptObj.v) * 1e-6);
-    const fPlus = evalMathExpr(fnStr, { ...env, [vName]: { v: ptObj.v + h, d: vObj.d } });
-    const fMinus = evalMathExpr(fnStr, { ...env, [vName]: { v: ptObj.v - h, d: vObj.d } });
-    const key = `__tmp_${Math.random().toString(36).slice(2, 8)}`;
-    env[key] = { v: (fPlus.v - fMinus.v) / (2 * h), d: addDim(fPlus.d, vObj.d, -1) };
+    var fnStr = args[0], vName = args[1], ptStr = args[2];
+    var ptObj = evalMathExpr(ptStr, env);
+    var vObj = env[vName] ? env[vName] : { v: ptObj.v, d: ptObj.d };
+    var h = Math.max(1e-6, Math.abs(ptObj.v) * 1e-6);
+
+    var envPlus = cloneEnv(env);
+    envPlus[vName] = { v: ptObj.v + h, d: cloneDim(vObj.d) };
+    var fPlus = evalMathExpr(fnStr, envPlus);
+
+    var envMinus = cloneEnv(env);
+    envMinus[vName] = { v: ptObj.v - h, d: cloneDim(vObj.d) };
+    var fMinus = evalMathExpr(fnStr, envMinus);
+
+    var key = "__tmp_" + Math.random().toString(36).slice(2, 8);
+    env[key] = { v: (fPlus.v - fMinus.v) / (2.0 * h), d: addDim(fPlus.d, vObj.d, -1) };
     return key;
   });
 
-  expr = replaceFuncCalls(expr, "integ", (args) => {
+  expr = replaceFuncCalls(expr, "integ", function(args) {
     if (args.length !== 4) throw new Error("integ() requiere 4 argumentos: integ(expr, var, a, b)");
-    const [fnStr, vName, aStr, bStr] = args, aObj = evalMathExpr(aStr, env), bObj = evalMathExpr(bStr, env), vDim = aObj.d;
-    const n = 100, h = (bObj.v - aObj.v) / n;
-    let sum = 0, fnDim = [...ZERO_DIM];
-    for (let i = 0; i <= n; i++) {
-      const fx = evalMathExpr(fnStr, { ...env, [vName]: { v: aObj.v + i * h, d: vDim } });
+    var fnStr = args[0], vName = args[1], aStr = args[2], bStr = args[3];
+    var aObj = evalMathExpr(aStr, env);
+    var bObj = evalMathExpr(bStr, env);
+    var vDim = aObj.d;
+    var n = 100;
+    var h = (bObj.v - aObj.v) / n;
+    var sum = 0.0;
+    var fnDim = cloneDim(ZERO_DIM);
+
+    for (var i = 0; i <= n; i++) {
+      var stepEnv = cloneEnv(env);
+      stepEnv[vName] = { v: aObj.v + i * h, d: cloneDim(vDim) };
+      var fx = evalMathExpr(fnStr, stepEnv);
       if (i === 0) fnDim = fx.d;
-      sum += ((i === 0 || i === n) ? 1 : (i % 2 === 1 ? 4 : 2)) * fx.v;
+      var weight = (i === 0 || i === n) ? 1.0 : (i % 2 === 1 ? 4.0 : 2.0);
+      sum += weight * fx.v;
     }
-    const key = `__tmp_${Math.random().toString(36).slice(2, 8)}`;
-    env[key] = { v: (h / 3) * sum, d: addDim(fnDim, vDim, 1) };
+    var key = "__tmp_" + Math.random().toString(36).slice(2, 8);
+    env[key] = { v: (h / 3.0) * sum, d: addDim(fnDim, vDim, 1) };
     return key;
   });
 
-  const rx = /(\d+(?:\.\d+)?(?:e[+-]?\d+)?)|\[([^\]]+)\]|(√|sin|cos|tan|ln|log10|abs)|([a-zA-Z_μθφδΩ][a-zA-Z0-9_μθφδΩ²³]*)|([+\-*/^()])/g;
-  let tokens = [], m, last = 0;
+
+<!-- === PARTE 6/8: Tokenizador y Pila de Precedencia Dimensional === -->
+  var rx = /(\d+(?:\.\d+)?(?:e[+-]?\d+)?)|\[([^\]]+)\]|(√|sin|cos|tan|ln|log10|abs)|([a-zA-Z_μθφδΩ][a-zA-Z0-9_μθφδΩ²³]*)|([+\-*/^()])/g;
+  var tokens = new Array(), m, last = 0, consts = getActiveBuiltinConsts();
+
   while ((m = rx.exec(expr)) !== null) {
-    if (expr.slice(last, m.index).trim()) throw new Error(`Sintaxis no reconocida cerca de "${expr.slice(last, m.index).trim()}"`);
+    if (expr.slice(last, m.index).replace(/^\s+|\s+$/g, "")) {
+      throw new Error("Sintaxis no reconocida cerca de \"" + expr.slice(last, m.index).replace(/^\s+|\s+$/g, "") + "\"");
+    }
     last = rx.lastIndex;
-    if (m[1] !== undefined) tokens.push({ t: "VAL", v: parseFloat(m[1]), d: [...ZERO_DIM] });
+    if (m[1] !== undefined) tokens.push({ t: "VAL", v: parseFloat(m[1]), d: cloneDim(ZERO_DIM) });
     else if (m[2] !== undefined) {
-      const unitData = resolveUnitToken(m[2]);
+      var unitData = resolveUnitToken(m[2]);
       tokens.push({ t: "UNIT_BRACKET", v: unitData.v, d: unitData.d });
     } else if (m[3] !== undefined) tokens.push({ t: "FN", fn: m[3] });
     else if (m[4] !== undefined) {
-      const id = m[4], consts = getActiveBuiltinConsts();
-      if (env[id] !== undefined) tokens.push({ t: "VAL", v: env[id].v, d: [...env[id].d] });
-      else if (consts[id] !== undefined) tokens.push({ t: "VAL", v: consts[id].v, d: [...consts[id].d] });
-      else throw new Error(`Variable no definida: "${id}" (si es unidad, escríbela entre corchetes [${id}])`);
+      var id = m[4];
+      if (env[id] !== undefined) tokens.push({ t: "VAL", v: env[id].v, d: cloneDim(env[id].d) });
+      else if (consts[id] !== undefined) tokens.push({ t: "VAL", v: consts[id].v, d: cloneDim(consts[id].d) });
+      else throw new Error("Variable no definida: \"" + id + "\" (si es unidad, escríbela entre corchetes [" + id + "])");
     } else if (m[5] !== undefined) tokens.push({ t: "OP", op: m[5] });
   }
-  if (expr.slice(last).trim()) throw new Error(`Error al final: "${expr.slice(last).trim()}"`);
+  if (expr.slice(last).replace(/^\s+|\s+$/g, "")) {
+    throw new Error("Error al final: \"" + expr.slice(last).replace(/^\s+|\s+$/g, "") + "\"");
+  }
 
-  let exp = [];
-  for (let i = 0; i < tokens.length; i++) {
-    const c = tokens[i]; exp.push(c);
-    if (i < tokens.length - 1) {
-      const n = tokens[i + 1];
-      if ((c.t === "VAL" || c.t === "UNIT_BRACKET" || (c.t === "OP" && c.op === ")")) && (n.t === "VAL" || n.t === "UNIT_BRACKET" || n.t === "FN" || (n.t === "OP" && n.op === "("))) {
-        exp.push({ t: "OP", op: "*" });
-      }
+  var exp = new Array();
+  for (var j = 0; j < tokens.length; j++) {
+    var c = tokens[j];
+    exp.push(c);
+    if (j < tokens.length - 1) {
+      var nTok = tokens[j + 1];
+      var leftIsVal = (c.t === "VAL" || c.t === "UNIT_BRACKET" || (c.t === "OP" && c.op === ")"));
+      var rightIsVal = (nTok.t === "VAL" || nTok.t === "UNIT_BRACKET" || nTok.t === "FN" || (nTok.t === "OP" && nTok.op === "("));
+      if (leftIsVal && rightIsVal) exp.push({ t: "OP", op: "*" });
     }
   }
 
-  const prec = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 3 }, vals = [], ops = [];
-  const applyOp = () => {
-    const top = ops.pop();
+  var prec = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 3 };
+  var vals = new Array(), ops = new Array();
+
+  function applyOp() {
+    var top = ops.pop();
     if (top.t === "FN") {
-      const a = vals.pop(); if (!a) throw new Error(`Falta argumento en ${top.fn}()`);
-      if (top.fn === "√") { if (a.v < 0) throw new Error("Raíz de número negativo."); vals.push({ v: Math.sqrt(a.v), d: mulDim(a.d, 0.5) }); }
-      else if (top.fn === "abs") vals.push({ v: Math.abs(a.v), d: a.d });
+      var arg = vals.pop();
+      if (!arg) throw new Error("Falta argumento en " + top.fn + "()");
+      if (top.fn === "√") {
+        if (arg.v < 0) throw new Error("Raíz de número negativo.");
+        vals.push({ v: Math.sqrt(arg.v), d: mulDim(arg.d, 0.5) });
+      } else if (top.fn === "abs") vals.push({ v: Math.abs(arg.v), d: arg.d });
       else {
-        if (!a.d.every(x => Math.abs(x) < 1e-7)) throw new Error(`${top.fn}() requiere argumento adimensional.`);
-        const fnMap = { sin: Math.sin, cos: Math.cos, tan: Math.tan, ln: Math.log, log10: Math.log10 };
-        vals.push({ v: fnMap[top.fn](a.v), d: [...ZERO_DIM] });
+        if (!isZeroDim(arg.d)) throw new Error(top.fn + "() requiere argumento adimensional.");
+        var resFn = 0;
+        if (top.fn === "sin") resFn = Math.sin(arg.v);
+        else if (top.fn === "cos") resFn = Math.cos(arg.v);
+        else if (top.fn === "tan") resFn = Math.tan(arg.v);
+        else if (top.fn === "ln") resFn = Math.log(arg.v);
+        else if (top.fn === "log10") resFn = Math.log(arg.v) / Math.LN10;
+        vals.push({ v: resFn, d: cloneDim(ZERO_DIM) });
       }
       return;
     }
-    const b = vals.pop(), a = vals.pop(); if (!a || !b) throw new Error("Expresión incompleta.");
-    if (top.op === "+") { if (!dimEq(a.d, b.d)) throw new Error("Choque dimensional en suma (+)."); vals.push({ v: a.v + b.v, d: a.d }); }
-    else if (top.op === "-") { if (!dimEq(a.d, b.d)) throw new Error("Choque dimensional en resta (-)."); vals.push({ v: a.v - b.v, d: a.d }); }
-    else if (top.op === "*") vals.push({ v: a.v * b.v, d: addDim(a.d, b.d, 1) });
-    else if (top.op === "/") { if (b.v === 0) throw new Error("División por cero."); vals.push({ v: a.v / b.v, d: addDim(a.d, b.d, -1) }); }
-    else if (top.op === "^") { if (!b.d.every(x => Math.abs(x) < 1e-7)) throw new Error("El exponente debe ser adimensional."); vals.push({ v: a.v ** b.v, d: mulDim(a.d, b.v) }); }
-  };
+    var b = vals.pop(), a = vals.pop();
+    if (!a || !b) throw new Error("Expresión incompleta.");
+    if (top.op === "+") {
+      if (!dimEq(a.d, b.d)) throw new Error("Choque dimensional en suma (+).");
+      vals.push({ v: a.v + b.v, d: a.d });
+    } else if (top.op === "-") {
+      if (!dimEq(a.d, b.d)) throw new Error("Choque dimensional en resta (-).");
+      vals.push({ v: a.v - b.v, d: a.d });
+    } else if (top.op === "*") vals.push({ v: a.v * b.v, d: addDim(a.d, b.d, 1) });
+    else if (top.op === "/") {
+      if (b.v === 0) throw new Error("División por cero.");
+      vals.push({ v: a.v / b.v, d: addDim(a.d, b.d, -1) });
+    } else if (top.op === "^") {
+      if (!isZeroDim(b.d)) throw new Error("El exponente debe ser adimensional.");
+      vals.push({ v: Math.pow(a.v, b.v), d: mulDim(a.d, b.v) });
+    }
+  }
 
-  for (let i = 0; i < exp.length; i++) {
-    const tk = exp[i];
+  for (var k = 0; k < exp.length; k++) {
+    var tk = exp[k];
     if (tk.t === "VAL" || tk.t === "UNIT_BRACKET") vals.push({ v: tk.v, d: tk.d });
     else if (tk.t === "FN") ops.push(tk);
     else if (tk.t === "OP") {
       if (tk.op === "(") ops.push(tk);
-      else if (tk.op === ")") { while (ops.length && ops[ops.length - 1].op !== "(") applyOp(); ops.pop(); if (ops.length && ops[ops.length - 1].t === "FN") applyOp(); }
-      else {
-        if (tk.op === "-" && (i === 0 || (exp[i - 1].t === "OP" && exp[i - 1].op !== ")"))) vals.push({ v: 0, d: [...ZERO_DIM] });
-        while (ops.length && ops[ops.length - 1].op !== "(" && (ops[ops.length - 1].t === "FN" || prec[ops[ops.length - 1].op] >= prec[tk.op])) applyOp();
+      else if (tk.op === ")") {
+        while (ops.length && ops[ops.length - 1].op !== "(") applyOp();
+        ops.pop();
+        if (ops.length && ops[ops.length - 1].t === "FN") applyOp();
+      } else {
+        if (tk.op === "-" && (k === 0 || (exp[k - 1].t === "OP" && exp[k - 1].op !== ")"))) vals.push({ v: 0, d: cloneDim(ZERO_DIM) });
+        while (ops.length && ops[ops.length - 1].op !== "(" &&
+              (ops[ops.length - 1].t === "FN" || prec[ops[ops.length - 1].op] >= prec[tk.op])) applyOp();
         ops.push(tk);
       }
     }
@@ -500,218 +672,135 @@ function evalMathExpr(rawExpr, env = {}) {
   return vals[0];
 }
 
-
-function smartRound(num, dec = roundDecimals) {
+<!-- === PARTE 7/8: Solver Implícito, Newton-Raphson y Deducción Dimensional === -->
+function smartRound(num, dec) {
+  if (dec === undefined) dec = roundDecimals;
   if (!isFinite(num) || num === 0) return 0;
   if (dec >= 12) return Number(num.toPrecision(12));
-  const f = 10 ** dec;
-  return Math.round((num + Number.EPSILON) * f) / f;
+  var f = Math.pow(10, dec);
+  return Math.round((num + 1e-15) * f) / f;
 }
 
 function extractVars(exprStr) {
-  const consts = getActiveBuiltinConsts();
-  let cleaned = exprStr.replace(/\[[^\]]+\]/g, "");
-  cleaned = cleaned.replace(/\b(integ|deriv)\s*\([^,]+,\s*([a-zA-Z_]\w*)/g, (m, fn, dummyVar) => {
-    return m.replace(new RegExp(`\\b${dummyVar}\\b`, "g"), "");
+  var consts = getActiveBuiltinConsts();
+  var cleaned = exprStr.replace(/\[[^\]]+\]/g, "");
+  cleaned = cleaned.replace(/\b(integ|deriv)\s*\([^,]+,\s*([a-zA-Z_]\w*)/g, function(m, fn, dummyVar) {
+    return m.replace(new RegExp("\\b" + dummyVar + "\\b", "g"), "");
   });
   cleaned = cleaned.replace(/\b(deriv|integ|sin|cos|tan|ln|log10|abs)\b/g, "");
-  const matches = cleaned.match(/[a-zA-Z_μθφδΩ][a-zA-Z0-9_μθφδΩ²³]*/g) || [];
-  const res = new Set();
-  for (const m of matches) {
-    if (!consts[m] && !m.startsWith("__tmp_")) res.add(m);
+  var matches = cleaned.match(/[a-zA-Z_μθφδΩ][a-zA-Z0-9_μθφδΩ²³]*/g) || new Array();
+  var res = new Array();
+  var seen = {};
+  for (var i = 0; i < matches.length; i++) {
+    var m = matches[i];
+    if (!consts[m] && m.indexOf("__tmp_") !== 0 && !seen[m]) {
+      seen[m] = true;
+      res.push(m);
+    }
   }
-  return Array.from(res);
+  return res;
 }
 
 function solveLinearSystem(A, b) {
-  const n = b.length, M = A.map((row, i) => [...row, b[i]]);
-  for (let i = 0; i < n; i++) {
-    let maxRow = i;
-    for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
-    [M[i], M[maxRow]] = [M[maxRow], M[i]];
+  var n = b.length;
+  var M = new Array();
+  var i, j, k;
+  for (i = 0; i < n; i++) {
+    var row = new Array();
+    for (j = 0; j < n; j++) row.push(A[i][j]);
+    row.push(b[i]);
+    M.push(row);
+  }
+
+  for (i = 0; i < n; i++) {
+    var maxRow = i;
+    for (k = i + 1; k < n; k++) {
+      if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
+    }
+    var tmp = M[i];
+    M[i] = M[maxRow];
+    M[maxRow] = tmp;
+
     if (Math.abs(M[i][i]) < 1e-12) return null;
-    for (let k = i + 1; k < n; k++) {
-      const f = M[k][i] / M[i][i];
-      for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
+    for (k = i + 1; k < n; k++) {
+      var f = M[k][i] / M[i][i];
+      for (j = i; j <= n; j++) M[k][j] -= f * M[i][j];
     }
   }
-  const x = new Array(n).fill(0);
-  for (let i = n - 1; i >= 0; i--) {
+
+  var x = new Array();
+  for (i = 0; i < n; i++) x.push(0);
+  for (i = n - 1; i >= 0; i--) {
     x[i] = M[i][n];
-    for (let j = i + 1; j < n; j++) x[i] -= M[i][j] * x[j];
+    for (j = i + 1; j < n; j++) x[i] -= M[i][j] * x[j];
     x[i] /= M[i][i];
   }
   return x;
 }
 
-function solveCoupledBlock(eqList, unknowns, env) {
-  const n = unknowns.length;
-  if (eqList.length !== n) return false;
-  const evalF = (xVec) => {
-    const testEnv = { ...env };
-    unknowns.forEach((u, idx) => { testEnv[u] = { v: xVec[idx], d: [...ZERO_DIM] }; });
-    return eqList.map(eq => evalNumericOnly(eq.lhs, testEnv) - evalNumericOnly(eq.rhs, testEnv));
-  };
-  let x = new Array(n).fill(1.0), converged = false;
-  for (const seed of [1.0, 5.0, -1.0, 0.1, 10.0]) {
-    x = new Array(n).fill(seed);
-    for (let iter = 0; iter < 80; iter++) {
-      const f0 = evalF(x);
-      if (Math.max(...f0.map(Math.abs)) < 1e-10) { converged = true; break; }
-      const J = Array.from({ length: n }, () => new Array(n).fill(0));
-      for (let j = 0; j < n; j++) {
-        const h = Math.max(1e-7, Math.abs(x[j]) * 1e-7);
-        const xPert = [...x]; xPert[j] += h;
-        const f1 = evalF(xPert);
-        for (let i = 0; i < n; i++) J[i][j] = (f1[i] - f0[i]) / h;
-      }
-      const dx = solveLinearSystem(J, f0.map(v => -v));
-      if (!dx) break;
-      for (let j = 0; j < n; j++) x[j] += dx[j];
-    }
-    if (converged && x.every(isFinite)) break;
-  }
-  if (!converged) return false;
-
-  const dims = Array.from({ length: n }, () => [...ZERO_DIM]);
-  for (let axis = 0; axis < 7; axis++) {
-    const A = [], b = [];
-    for (const eq of eqList) {
-      const baseEnv = {};
-      for (const k in env) baseEnv[k] = { v: env[k].v, d: [env[k].d[axis], 0, 0, 0, 0, 0, 0] };
-      unknowns.forEach((u, idx) => { baseEnv[u] = { v: x[idx] || 1.5, d: [0, 0, 0, 0, 0, 0, 0] }; });
-      const res0 = evalMathExpr(eq.lhs, baseEnv).d[0] - evalMathExpr(eq.rhs, baseEnv).d[0];
-      const row = [];
-      for (let j = 0; j < n; j++) {
-        const pertEnv = { ...baseEnv, [unknowns[j]]: { v: x[j] || 1.5, d: [1, 0, 0, 0, 0, 0, 0] } };
-        const res1 = evalMathExpr(eq.lhs, pertEnv).d[0] - evalMathExpr(eq.rhs, pertEnv).d[0];
-        row.push(res1 - res0);
-      }
-      A.push(row); b.push(-res0);
-    }
-    const solAxis = solveLinearSystem(A, b);
-    if (solAxis) solAxis.forEach((val, idx) => { dims[idx][axis] = Math.round(val * 2) / 2; });
-  }
-
-  unknowns.forEach((u, idx) => { env[u] = { v: x[idx], d: dims[idx] }; });
-  eqList.forEach(eq => {
-    const l = evalMathExpr(eq.lhs, env), r = evalMathExpr(eq.rhs, env);
-    if (!dimEq(l.d, r.d)) throw new Error(`Línea ${eq.lineNum}: Choque dimensional en sistema acoplado.`);
-    eq.solved = true;
-  });
-  return true;
-}
-
-
-function solveSystem(lines, initialEnv = {}) {
-  const env = { ...initialEnv }, equations = [];
-  for (let i = 0; i < lines.length; i++) {
-    const lineNum = i + 1;
-    let line = lines[i].replace(/"[^"]*"/g, "").replace(/\/\/.*$/, "").trim();
-    if (!line || line.startsWith("param(")) continue;
-    if (!line.includes("=")) { equations.push({ lineNum, lhs: `res_${lineNum}`, rhs: line, solved: false }); continue; }
-    const parts = line.split("=");
-    if (parts.length !== 2) throw new Error(`Línea ${lineNum}: Demasiados signos "=" en "${line}".`);
-    equations.push({ lineNum, lhs: parts[0].trim(), rhs: parts[1].trim(), solved: false });
-  }
-
-  let progress = true, passes = 0;
-  while (progress && passes < 50) {
-    progress = false; passes++;
-    for (const eq of equations) {
-      if (eq.solved) continue;
-      const lhsVars = extractVars(eq.lhs).filter(v => env[v] === undefined);
-      const rhsVars = extractVars(eq.rhs).filter(v => env[v] === undefined);
-      const allUnknowns = Array.from(new Set([...lhsVars, ...rhsVars]));
-
-      if (allUnknowns.length === 0) {
-        const lVal = evalMathExpr(eq.lhs, { ...env }), rVal = evalMathExpr(eq.rhs, { ...env });
-        if (!dimEq(lVal.d, rVal.d)) {
-          const lDim = identifyDimension(lVal.d), rDim = identifyDimension(rVal.d);
-          throw new Error(`Línea ${eq.lineNum}: Choque dimensional [${lDim.name}] ≠ [${rDim.name}]`);
-        }
-        eq.solved = true; progress = true; continue;
-      }
-      if (allUnknowns.length === 1 && eq.lhs === allUnknowns[0] && rhsVars.length === 0) {
-        env[eq.lhs] = evalMathExpr(eq.rhs, { ...env }); eq.solved = true; progress = true; continue;
-      }
-      if (allUnknowns.length === 1 && eq.rhs === allUnknowns[0] && lhsVars.length === 0) {
-        env[eq.rhs] = evalMathExpr(eq.lhs, { ...env }); eq.solved = true; progress = true; continue;
-      }
-      if (allUnknowns.length === 1) {
-        const target = allUnknowns[0];
-        const fNum = (xGuess) => {
-          const testEnv = { ...env, [target]: { v: xGuess, d: [...ZERO_DIM] } };
-          return evalNumericOnly(eq.lhs, testEnv) - evalNumericOnly(eq.rhs, testEnv);
-        };
-        let x = 1.0, converged = false;
-        for (const seed of [1.0, 10.0, 0.01, -1.0, 100.0]) {
-          x = seed;
-          for (let it = 0; it < 60; it++) {
-            const fx = fNum(x);
-            if (Math.abs(fx) < 1e-11) { converged = true; break; }
-            const h = Math.max(1e-7, Math.abs(x) * 1e-7);
-            const dfx = (fNum(x + h) - fNum(x - h)) / (2 * h);
-            if (Math.abs(dfx) < 1e-15) break;
-            x = x - fx / dfx;
-          }
-          if (converged && isFinite(x)) break;
-        }
-        if (!converged) throw new Error(`Línea ${eq.lineNum}: No se pudo converger para "${target}".`);
-        env[target] = { v: x, d: deduceUnknownDimension(eq.lhs, eq.rhs, target, x, env, eq.lineNum) };
-        eq.solved = true; progress = true;
-      }
-    }
-    if (!progress) {
-      const pending = equations.filter(e => !e.solved);
-      if (pending.length >= 2) {
-        const coupledVars = Array.from(new Set(pending.flatMap(e => [...extractVars(e.lhs), ...extractVars(e.rhs)].filter(v => env[v] === undefined))));
-        if (coupledVars.length === pending.length && solveCoupledBlock(pending, coupledVars, env)) progress = true;
-      }
-    }
-  }
-  const unsolved = equations.filter(e => !e.solved);
-  if (unsolved.length > 0) throw new Error(`Faltan datos para despejar: ${unsolved.map(e => `Línea ${e.lineNum}`).join(", ")}`);
-  return { env, passes };
-}
-
 function evalNumericOnly(exprStr, env) {
-  const consts = getActiveBuiltinConsts();
-  let expr = exprStr.trim().replace(/²/g, "^2").replace(/³/g, "^3").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
-  const rx = /(\d+(?:\.\d+)?(?:e[+-]?\d+)?)|\[([^\]]+)\]|(√|sin|cos|tan|ln|log10|abs)|([a-zA-Z_μθφδΩ][a-zA-Z0-9_μθφδΩ²³]*)|([+\-*/^()])/g;
-  let tokens = [], m;
+  var consts = getActiveBuiltinConsts();
+  var expr = exprStr.replace(/^\s+|\s+$/g, "")
+    .replace(/²/g, "^2").replace(/³/g, "^3")
+    .replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  var rx = /(\d+(?:\.\d+)?(?:e[+-]?\d+)?)|\[([^\]]+)\]|(√|sin|cos|tan|ln|log10|abs)|([a-zA-Z_μθφδΩ][a-zA-Z0-9_μθφδΩ²³]*)|([+\-*/^()])/g;
+  var tokens = new Array();
+  var m;
+
   while ((m = rx.exec(expr)) !== null) {
     if (m[1] !== undefined) tokens.push({ t: "V", v: parseFloat(m[1]) });
     else if (m[2] !== undefined) tokens.push({ t: "V", v: resolveUnitToken(m[2]).v });
     else if (m[3] !== undefined) tokens.push({ t: "F", fn: m[3] });
     else if (m[4] !== undefined) {
-      const id = m[4];
-      tokens.push({ t: "V", v: env[id] !== undefined ? env[id].v : (consts[id] !== undefined ? consts[id].v : 1.0) });
+      var id = m[4];
+      var valId = env[id] !== undefined ? env[id].v : (consts[id] !== undefined ? consts[id].v : 1.0);
+      tokens.push({ t: "V", v: valId });
     } else if (m[5] !== undefined) tokens.push({ t: "O", op: m[5] });
   }
-  let exp = [];
-  for (let i = 0; i < tokens.length; i++) {
-    const c = tokens[i]; exp.push(c);
+
+  var exp = new Array();
+  for (var i = 0; i < tokens.length; i++) {
+    var c = tokens[i];
+    exp.push(c);
     if (i < tokens.length - 1) {
-      const n = tokens[i + 1];
-      if ((c.t === "V" || (c.t === "O" && c.op === ")")) && (n.t === "V" || n.t === "F" || (n.t === "O" && n.op === "("))) exp.push({ t: "O", op: "*" });
+      var nTok = tokens[i + 1];
+      if ((c.t === "V" || (c.t === "O" && c.op === ")")) &&
+          (nTok.t === "V" || nTok.t === "F" || (nTok.t === "O" && nTok.op === "("))) {
+        exp.push({ t: "O", op: "*" });
+      }
     }
   }
-  const prec = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 3 }, vals = [], ops = [];
-  const apply = () => {
-    const top = ops.pop();
+
+  var prec = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 3 };
+  var vals = new Array();
+  var ops = new Array();
+
+  function apply() {
+    var top = ops.pop();
     if (top.t === "F") {
-      const a = vals.pop();
-      vals.push({ "√": Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan, ln: Math.log, log10: Math.log10 }[top.fn](a));
+      var a = vals.pop();
+      var res = 0;
+      if (top.fn === "√") res = Math.sqrt(a);
+      else if (top.fn === "abs") res = Math.abs(a);
+      else if (top.fn === "sin") res = Math.sin(a);
+      else if (top.fn === "cos") res = Math.cos(a);
+      else if (top.fn === "tan") res = Math.tan(a);
+      else if (top.fn === "ln") res = Math.log(a);
+      else if (top.fn === "log10") res = Math.log(a) / Math.LN10;
+      vals.push(res);
       return;
     }
-    const b = vals.pop(), a = vals.pop();
-    if (top.op === "+") vals.push(a + b); else if (top.op === "-") vals.push(a - b);
-    else if (top.op === "*") vals.push(a * b); else if (top.op === "/") vals.push(a / b);
-    else if (top.op === "^") vals.push(a ** b);
-  };
-  for (let i = 0; i < exp.length; i++) {
-    const tk = exp[i];
+    var b = vals.pop();
+    var a = vals.pop();
+    if (top.op === "+") vals.push(a + b);
+    else if (top.op === "-") vals.push(a - b);
+    else if (top.op === "*") vals.push(a * b);
+    else if (top.op === "/") vals.push(a / b);
+    else if (top.op === "^") vals.push(Math.pow(a, b));
+  }
+
+  for (var k = 0; k < exp.length; k++) {
+    var tk = exp[k];
     if (tk.t === "V") vals.push(tk.v);
     else if (tk.t === "F") ops.push(tk);
     else if (tk.t === "O") {
@@ -719,10 +808,13 @@ function evalNumericOnly(exprStr, env) {
       else if (tk.op === ")") {
         while (ops.length && ops[ops.length - 1].op !== "(") apply();
         ops.pop();
-        if (ops.length && ops[ops.length - 1].t === "F") apply();
+        if (ops.length && ops[ops.length - 1].t === "FN") apply();
       } else {
-        if (tk.op === "-" && (i === 0 || (exp[i - 1].t === "O" && exp[i - 1].op !== ")"))) vals.push(0);
-        while (ops.length && ops[ops.length - 1].op !== "(" && (ops[ops.length - 1].t === "F" || prec[ops[ops.length - 1].op] >= prec[tk.op])) apply();
+        if (tk.op === "-" && (k === 0 || (exp[k - 1].t === "O" && exp[k - 1].op !== ")"))) vals.push(0);
+        while (ops.length && ops[ops.length - 1].op !== "(" &&
+              (ops[ops.length - 1].t === "FN" || prec[ops[ops.length - 1].op] >= prec[tk.op])) {
+          apply();
+        }
         ops.push(tk);
       }
     }
@@ -731,132 +823,377 @@ function evalNumericOnly(exprStr, env) {
   return vals[0];
 }
 
-
-function deduceUnknownDimension(lhs, rhs, target, val, env, lineNum) {
-  const candidates = [[...ZERO_DIM], ...UNITS_DB.map(u => getActiveDim(u))];
-  for (const cand of candidates) {
-    try {
-      const testEnv = { ...env, [target]: { v: val, d: cand } };
-      if (dimEq(evalMathExpr(lhs, testEnv).d, evalMathExpr(rhs, testEnv).d)) return cand;
-    } catch (_) {}
-  }
-  const deduced = [...ZERO_DIM];
-  for (let axis = 0; axis < 7; axis++) {
-    try {
-      const l0 = evalAxisOnly(lhs, env, target, 0, axis), r0 = evalAxisOnly(rhs, env, target, 0, axis);
-      const l1 = evalAxisOnly(lhs, env, target, 1, axis), r1 = evalAxisOnly(rhs, env, target, 1, axis);
-      const slope = (l1 - r1) - (l0 - r0);
-      if (Math.abs(slope) > 1e-6) deduced[axis] = Math.round((-(l0 - r0) / slope) * 2) / 2;
-    } catch (_) {}
-  }
-  const finalEnv = { ...env, [target]: { v: val, d: deduced } };
-  if (!dimEq(evalMathExpr(lhs, finalEnv).d, evalMathExpr(rhs, finalEnv).d)) throw new Error(`Línea ${lineNum}: Inconsistencia dimensional al despejar "${target}".`);
-  return deduced;
-}
-
 function evalAxisOnly(exprStr, env, target, targetAxisVal, axis) {
-  const customEnv = {};
-  for (const k in env) customEnv[k] = { v: env[k].v, d: [env[k].d[axis], 0, 0, 0, 0, 0, 0] };
-  customEnv[target] = { v: 1.5, d: [targetAxisVal, 0, 0, 0, 0, 0, 0] };
+  var customEnv = {};
+  for (var k in env) {
+    if (env.hasOwnProperty(k)) {
+      customEnv[k] = { v: env[k].v, d: new Array(env[k].d[axis], 0, 0, 0, 0, 0, 0) };
+    }
+  }
+  customEnv[target] = { v: 1.5, d: new Array(targetAxisVal, 0, 0, 0, 0, 0, 0) };
   return evalMathExpr(exprStr, customEnv).d[0];
 }
 
+function deduceUnknownDimension(lhs, rhs, target, val, env, lineNum) {
+  var candidates = new Array(cloneDim(ZERO_DIM));
+  for (var uIdx = 0; uIdx < UNITS_DB.length; uIdx++) {
+    candidates.push(getActiveDim(UNITS_DB[uIdx]));
+  }
+  for (var cIdx = 0; cIdx < candidates.length; cIdx++) {
+    try {
+      var testEnv = cloneEnv(env);
+      testEnv[target] = { v: val, d: candidates[cIdx] };
+      if (dimEq(evalMathExpr(lhs, testEnv).d, evalMathExpr(rhs, testEnv).d)) return candidates[cIdx];
+    } catch (e) {}
+  }
+  var deduced = cloneDim(ZERO_DIM);
+  for (var axis = 0; axis < 7; axis++) {
+    try {
+      var l0 = evalAxisOnly(lhs, env, target, 0, axis);
+      var r0 = evalAxisOnly(rhs, env, target, 0, axis);
+      var l1 = evalAxisOnly(lhs, env, target, 1, axis);
+      var r1 = evalAxisOnly(rhs, env, target, 1, axis);
+      var slope = (l1 - r1) - (l0 - r0);
+      if (Math.abs(slope) > 1e-6) deduced[axis] = Math.round((-(l0 - r0) / slope) * 2) / 2;
+    } catch (e2) {}
+  }
+  var finalEnv = cloneEnv(env);
+  finalEnv[target] = { v: val, d: deduced };
+  if (!dimEq(evalMathExpr(lhs, finalEnv).d, evalMathExpr(rhs, finalEnv).d)) {
+    throw new Error("Línea " + lineNum + ": Inconsistencia dimensional al despejar \"" + target + "\".");
+  }
+  return deduced;
+}
+
+function solveCoupledBlock(eqList, unknowns, env) {
+  var n = unknowns.length;
+  if (eqList.length !== n) return false;
+
+  function evalF(xVec) {
+    var testEnv = cloneEnv(env);
+    for (var idx = 0; idx < n; idx++) {
+      testEnv[unknowns[idx]] = { v: xVec[idx], d: cloneDim(ZERO_DIM) };
+    }
+    var out = new Array();
+    for (var e = 0; e < n; e++) {
+      out.push(evalNumericOnly(eqList[e].lhs, testEnv) - evalNumericOnly(eqList[e].rhs, testEnv));
+    }
+    return out;
+  }
+
+  var seeds = new Array(1.0, 5.0, -1.0, 0.1, 10.0);
+  var x = new Array();
+  var converged = false;
+
+  for (var sIdx = 0; sIdx < seeds.length; sIdx++) {
+    x = new Array();
+    for (var z = 0; z < n; z++) x.push(seeds[sIdx]);
+    for (var iter = 0; iter < 80; iter++) {
+      var f0 = evalF(x);
+      var maxErr = 0;
+      for (var m = 0; m < n; m++) {
+        if (Math.abs(f0[m]) > maxErr) maxErr = Math.abs(f0[m]);
+      }
+      if (maxErr < 1e-10) { converged = true; break; }
+
+      var J = new Array();
+      for (var r = 0; r < n; r++) {
+        var rArr = new Array();
+        for (var c = 0; c < n; c++) rArr.push(0);
+        J.push(rArr);
+      }
+
+      for (var j = 0; j < n; j++) {
+        var h = Math.max(1e-7, Math.abs(x[j]) * 1e-7);
+        var xPert = x.slice(0);
+        xPert[j] += h;
+        var f1 = evalF(xPert);
+        for (var i = 0; i < n; i++) J[i][j] = (f1[i] - f0[i]) / h;
+      }
+
+      var negF0 = new Array();
+      for (var nf = 0; nf < n; nf++) negF0.push(-f0[nf]);
+      var dx = solveLinearSystem(J, negF0);
+      if (!dx) break;
+      for (var u = 0; u < n; u++) x[u] += dx[u];
+    }
+    var allFinite = true;
+    for (var chk = 0; chk < n; chk++) {
+      if (!isFinite(x[chk])) allFinite = false;
+    }
+    if (converged && allFinite) break;
+  }
+  if (!converged) return false;
+
+  var dims = new Array();
+  for (var dIdx = 0; dIdx < n; dIdx++) dims.push(cloneDim(ZERO_DIM));
+
+  for (var axis = 0; axis < 7; axis++) {
+    var A = new Array();
+    var b = new Array();
+    for (var eqIdx = 0; eqIdx < n; eqIdx++) {
+      var eq = eqList[eqIdx];
+      var baseEnv = {};
+      for (var k in env) {
+        if (env.hasOwnProperty(k)) baseEnv[k] = { v: env[k].v, d: new Array(env[k].d[axis], 0, 0, 0, 0, 0, 0) };
+      }
+      for (var uk = 0; uk < n; uk++) {
+        baseEnv[unknowns[uk]] = { v: x[uk] || 1.5, d: new Array(0, 0, 0, 0, 0, 0, 0) };
+      }
+      var res0 = evalMathExpr(eq.lhs, baseEnv).d[0] - evalMathExpr(eq.rhs, baseEnv).d[0];
+      var row = new Array();
+      for (var col = 0; col < n; col++) {
+        var pertEnv = cloneEnv(baseEnv);
+        pertEnv[unknowns[col]] = { v: x[col] || 1.5, d: new Array(1, 0, 0, 0, 0, 0, 0) };
+        var res1 = evalMathExpr(eq.lhs, pertEnv).d[0] - evalMathExpr(eq.rhs, pertEnv).d[0];
+        row.push(res1 - res0);
+      }
+      A.push(row);
+      b.push(-res0);
+    }
+    var solAxis = solveLinearSystem(A, b);
+    if (solAxis) {
+      for (var sa = 0; sa < n; sa++) dims[sa][axis] = Math.round(solAxis[sa] * 2) / 2;
+    }
+  }
+
+  for (var fIdx = 0; fIdx < n; fIdx++) {
+    env[unknowns[fIdx]] = { v: x[fIdx], d: dims[fIdx] };
+  }
+  for (var vIdx = 0; vIdx < n; vIdx++) {
+    var l = evalMathExpr(eqList[vIdx].lhs, env);
+    var rVal = evalMathExpr(eqList[vIdx].rhs, env);
+    if (!dimEq(l.d, rVal.d)) throw new Error("Línea " + eqList[vIdx].lineNum + ": Choque dimensional en sistema acoplado.");
+
+    eqList[vIdx].solved = true;
+  }
+  return true;
+}
+
+
+
+<!-- === BLOQUE 1/2: Orquestador de Sistemas y Tabla de 3 Escalas === -->
+function solveSystem(lines, initialEnv) {
+  var env = initialEnv ? cloneEnv(initialEnv) : {};
+  var equations = new Array();
+  for (var i = 0; i < lines.length; i++) {
+    var lineNum = i + 1;
+    var line = lines[i].replace(/"[^"]*"/g, "").replace(/\/\/.*$/, "").replace(/^\s+|\s+$/g, "");
+    if (!line || line.indexOf("param(") === 0) continue;
+    if (line.indexOf("=") === -1) {
+      equations.push({ lineNum: lineNum, lhs: "res_" + lineNum, rhs: line, solved: false });
+      continue;
+    }
+    var parts = line.split("=");
+    if (parts.length !== 2) throw new Error("Línea " + lineNum + ": Demasiados signos \"=\" en \"" + line + "\".");
+    equations.push({
+      lineNum: lineNum,
+      lhs: parts[0].replace(/^\s+|\s+$/g, ""),
+      rhs: parts[1].replace(/^\s+|\s+$/g, ""),
+      solved: false
+    });
+  }
+
+  var progress = true;
+  var passes = 0;
+  while (progress && passes < 50) {
+    progress = false;
+    passes++;
+    for (var eIdx = 0; eIdx < equations.length; eIdx++) {
+      var eq = equations[eIdx];
+      if (eq.solved) continue;
+      var lhsAll = extractVars(eq.lhs);
+      var rhsAll = extractVars(eq.rhs);
+      var lhsVars = new Array(), rhsVars = new Array(), seenU = {}, allUnknowns = new Array();
+
+      for (var a = 0; a < lhsAll.length; a++) {
+        if (env[lhsAll[a]] === undefined) {
+          lhsVars.push(lhsAll[a]);
+          if (!seenU[lhsAll[a]]) { seenU[lhsAll[a]] = true; allUnknowns.push(lhsAll[a]); }
+        }
+      }
+      for (var b = 0; b < rhsAll.length; b++) {
+        if (env[rhsAll[b]] === undefined) {
+          rhsVars.push(rhsAll[b]);
+          if (!seenU[rhsAll[b]]) { seenU[rhsAll[b]] = true; allUnknowns.push(rhsAll[b]); }
+        }
+      }
+
+      if (allUnknowns.length === 0) {
+        var lVal = evalMathExpr(eq.lhs, cloneEnv(env));
+        var rVal = evalMathExpr(eq.rhs, cloneEnv(env));
+        if (!dimEq(lVal.d, rVal.d)) {
+          throw new Error("Línea " + eq.lineNum + ": Choque dimensional [" + identifyDimension(lVal.d).name + "] ≠ [" + identifyDimension(rVal.d).name + "]");
+        }
+        eq.solved = true;
+        progress = true;
+        continue;
+      }
+      if (allUnknowns.length === 1 && eq.lhs === allUnknowns[0] && rhsVars.length === 0) {
+        env[eq.lhs] = evalMathExpr(eq.rhs, cloneEnv(env));
+        eq.solved = true;
+        progress = true;
+        continue;
+      }
+      if (allUnknowns.length === 1 && eq.rhs === allUnknowns[0] && lhsVars.length === 0) {
+        env[eq.rhs] = evalMathExpr(eq.lhs, cloneEnv(env));
+        eq.solved = true;
+        progress = true;
+        continue;
+      }
+      if (allUnknowns.length === 1) {
+        var target = allUnknowns[0];
+        var seeds = new Array(1.0, 10.0, 0.01, -1.0, 100.0);
+        var x = 1.0, converged = false;
+
+        for (var s = 0; s < seeds.length; s++) {
+          x = seeds[s];
+          for (var it = 0; it < 60; it++) {
+            var testEnv0 = cloneEnv(env);
+            testEnv0[target] = { v: x, d: cloneDim(ZERO_DIM) };
+            var fx = evalNumericOnly(eq.lhs, testEnv0) - evalNumericOnly(eq.rhs, testEnv0);
+            if (Math.abs(fx) < 1e-11) { converged = true; break; }
+
+            var h = Math.max(1e-7, Math.abs(x) * 1e-7);
+            var envP = cloneEnv(env); envP[target] = { v: x + h, d: cloneDim(ZERO_DIM) };
+            var envM = cloneEnv(env); envM[target] = { v: x - h, d: cloneDim(ZERO_DIM) };
+            var dfx = ((evalNumericOnly(eq.lhs, envP) - evalNumericOnly(eq.rhs, envP)) -
+                       (evalNumericOnly(eq.lhs, envM) - evalNumericOnly(eq.rhs, envM))) / (2.0 * h);
+            if (Math.abs(dfx) < 1e-15) break;
+            x = x - fx / dfx;
+          }
+          if (converged && isFinite(x)) break;
+        }
+        if (!converged) throw new Error("Línea " + eq.lineNum + ": No se pudo converger para \"" + target + "\".");
+        env[target] = { v: x, d: deduceUnknownDimension(eq.lhs, eq.rhs, target, x, env, eq.lineNum) };
+        eq.solved = true;
+        progress = true;
+      }
+    }
+
+    if (!progress) {
+      var pending = new Array(), coupledSet = {}, coupledVars = new Array();
+      for (var p = 0; p < equations.length; p++) {
+        if (!equations[p].solved) {
+          pending.push(equations[p]);
+          var ev = extractVars(equations[p].lhs).concat(extractVars(equations[p].rhs));
+          for (var v = 0; v < ev.length; v++) {
+            if (env[ev[v]] === undefined && !coupledSet[ev[v]]) {
+              coupledSet[ev[v]] = true;
+              coupledVars.push(ev[v]);
+            }
+          }
+        }
+      }
+      if (pending.length >= 2 && coupledVars.length === pending.length && solveCoupledBlock(pending, coupledVars, env)) {
+        progress = true;
+      }
+    }
+  }
+
+  var unsolvedMsgs = new Array();
+  for (var uCheck = 0; uCheck < equations.length; uCheck++) {
+    if (!equations[uCheck].solved) unsolvedMsgs.push("Línea " + equations[uCheck].lineNum);
+  }
+  if (unsolvedMsgs.length > 0) throw new Error("Faltan datos para despejar: " + unsolvedMsgs.join(", "));
+  return { env: env, passes: passes };
+}
+
 function renderResultTable(env, passes, titleMsg) {
-  const solBody = document.getElementById("solution-body");
-  const iterBadge = document.getElementById("iter-badge");
-  const keys = Object.keys(env).filter(k => !k.startsWith("__tmp_"));
+  var solBody = document.getElementById("solution-body");
+  var iterBadge = document.getElementById("iter-badge");
+  var keys = new Array();
+  for (var k in env) {
+    if (env.hasOwnProperty(k) && k.indexOf("__tmp_") !== 0) keys.push(k);
+  }
 
   if (keys.length === 0) {
-    solBody.innerHTML = `<div class="status-msg info">Escribe al menos una operación o ecuación.</div>`;
+    solBody.innerHTML = "<div class=\"status-msg info\">Escribe al menos una operación o ecuación.</div>";
     return;
   }
 
   lastSolvedEnv = env;
-  iterBadge.textContent = passes ? `Convergió en ${passes} iter.` : `Directo`;
+  iterBadge.textContent = passes ? "Convergió en " + passes + " iter." : "Directo";
 
-  const isNormal = activeSystem === "normal";
-  const headers = isNormal
-    ? `<th>Variable / Expresión</th><th>Normal SI</th><th>Intuición Planck (e⁰)</th><th>Planck Puro (e±3x)</th>`
-    : `<th>Variable / Expresión</th><th>Nativo (e⁰)</th><th>Planck (e±3x)</th><th>Sombra SI</th>`;
+  var isNormal = activeSystem === "normal";
+  var headers = isNormal
+    ? "<th>Variable / Expresión</th><th>Normal SI</th><th>Intuición Planck (e⁰)</th><th>Planck Puro (e±3x)</th>"
+    : "<th>Variable / Expresión</th><th>Nativo (e⁰)</th><th>Planck (e±3x)</th><th>Sombra SI</th>";
 
-  let tableHTML = `
-    <div class="status-msg">✓ ${titleMsg}</div>
-    <table class="sol-table">
-      <thead><tr>${headers}</tr></thead>
-      <tbody>`;
+  var tableHTML = "<div class=\"status-msg\">✓ " + titleMsg + "</div><table class=\"sol-table\"><thead><tr>" + headers + "</tr></thead><tbody>";
 
-  keys.forEach(k => {
-    const { v, d } = env[k];
-    const info = identifyDimension(d);
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    var item = env[key];
+    var info = identifyDimension(item.d);
+    var pExp = Math.round(info.pExp / 3) * 3;
+    var pVal = item.v * Math.pow(10, info.pExp - pExp);
 
-    let pExp = Math.round(info.pExp / 3) * 3;
-    let pVal = v * (10 ** (info.pExp - pExp));
     if (Math.abs(pVal) !== 0) {
       while (Math.abs(pVal) >= 1000) { pExp += 3; pVal /= 1000; }
       while (Math.abs(pVal) < 0.001) { pExp -= 3; pVal *= 1000; }
     }
-    const pTag = info.sym ? `${smartRound(pVal)} ${info.sym} <small>e${pExp >= 0 ? "+" + pExp : pExp}</small>` : `${smartRound(v)}`;
-    const siVal = v * info.siFactor;
+    var pTag = info.sym
+      ? smartRound(pVal) + " " + info.sym + " <small>e" + (pExp >= 0 ? "+" + pExp : pExp) + "</small>"
+      : String(smartRound(item.v));
+    var siVal = item.v * info.siFactor;
 
-    const cols = isNormal
-      ? `<td class="col-nat">${smartRound(siVal)} ${info.siUnit}</td>
-         <td class="col-si">${smartRound(v)} ${info.sym}</td>
-         <td class="col-plk">${pTag}</td>`
-      : `<td class="col-nat">${smartRound(v)} ${info.sym}</td>
-         <td class="col-plk">${pTag}</td>
-         <td class="col-si">${smartRound(siVal)} ${info.siUnit}</td>`;
+    var cols = isNormal
+      ? "<td class=\"col-nat\">" + smartRound(siVal) + " " + info.siUnit + "</td>" +
+        "<td class=\"col-si\">" + smartRound(item.v) + " " + info.sym + "</td>" +
+        "<td class=\"col-plk\">" + pTag + "</td>"
+      : "<td class=\"col-nat\">" + smartRound(item.v) + " " + info.sym + "</td>" +
+        "<td class=\"col-plk\">" + pTag + "</td>" +
+        "<td class=\"col-si\">" + smartRound(siVal) + " " + info.siUnit + "</td>";
 
-    tableHTML += `
-      <tr>
-        <td class="col-var">${k}<div style="font-size:0.7rem;color:var(--muted);font-weight:400;">${info.name}</div></td>
-        ${cols}
-      </tr>`;
-  });
+    tableHTML += "<tr><td class=\"col-var\">" + key + "<div style=\"font-size:0.7rem;color:var(--muted);font-weight:400;\">" + info.name + "</div></td>" + cols + "</tr>";
+  }
 
-  tableHTML += `</tbody></table>`;
+  tableHTML += "</tbody></table>";
   solBody.innerHTML = tableHTML;
 }
 
 
+
 function runQuickCalc() {
-  const solBody = document.getElementById("solution-body");
-  const iterBadge = document.getElementById("iter-badge");
-  const raw = document.getElementById("quick-input").value.trim();
+  var solBody = document.getElementById("solution-body");
+  var iterBadge = document.getElementById("iter-badge");
+  var raw = document.getElementById("quick-input").value.replace(/^\s+|\s+$/g, "");
 
   if (!raw) {
-    solBody.innerHTML = `<div class="status-msg info">Escribe una operación en la barra superior.</div>`;
+    solBody.innerHTML = "<div class=\"status-msg info\">Escribe una operación en la barra superior.</div>";
     return;
   }
 
   try {
-    const cleanExpr = raw.includes("=") ? raw.split("=")[1].trim() : raw;
-    const res = evalMathExpr(cleanExpr, {});
+    var cleanExpr = raw.indexOf("=") !== -1 ? raw.split("=")[1].replace(/^\s+|\s+$/g, "") : raw;
+    var res = evalMathExpr(cleanExpr, {});
     renderResultTable({ "Resultado": res }, null, "Operación directa evaluada.");
   } catch (err) {
     iterBadge.textContent = "Aviso";
-    solBody.innerHTML = `<div class="status-msg info">ℹ ${err.message}</div>`;
+    solBody.innerHTML = "<div class=\"status-msg info\">ℹ " + err.message + "</div>";
   }
 }
 
 function runScript() {
-  const mode = document.getElementById("mode-select").value;
+  var mode = document.getElementById("mode-select").value;
   if (mode === "quick") { runQuickCalc(); return; }
 
-  const rawText = document.getElementById("code-editor").value;
-  const solBody = document.getElementById("solution-body");
-  const paramSec = document.getElementById("param-section");
-  const iterBadge = document.getElementById("iter-badge");
-  paramSec.classList.remove("visible");
+  var rawText = document.getElementById("code-editor").value;
+  var solBody = document.getElementById("solution-body");
+  var paramSec = document.getElementById("param-section");
+  var iterBadge = document.getElementById("iter-badge");
+  paramSec.className = "param-section";
 
   try {
-    const lines = rawText.split("\n");
-    let paramDirective = null;
-    for (const l of lines) {
-      const clean = l.replace(/"[^"]*"/g, "").replace(/\/\/.*$/, "").trim();
-      const pm = clean.match(/^param\(\s*([a-zA-Z_]\w*)\s*,\s*([^,]+)\s*,\s*([^,]+)\s*,\s*(\d+)\s*\)$/);
+    var lines = rawText.split("\n");
+    var paramDirective = null;
+    for (var i = 0; i < lines.length; i++) {
+      var clean = lines[i].replace(/"[^"]*"/g, "").replace(/\/\/.*$/, "").replace(/^\s+|\s+$/g, "");
+      var pm = clean.match(/^param\(\s*([a-zA-Z_]\w*)\s*,\s*([^,]+)\s*,\s*([^,]+)\s*,\s*(\d+)\s*\)$/);
       if (pm) {
-        const startEval = evalMathExpr(pm[2]);
-        const endEval = evalMathExpr(pm[3]);
+        var startEval = evalMathExpr(pm[2]);
+        var endEval = evalMathExpr(pm[3]);
         if (!dimEq(startEval.d, endEval.d)) throw new Error("param(): inicio y fin deben tener la misma unidad.");
         paramDirective = {
           varName: pm[1],
@@ -869,217 +1206,244 @@ function runScript() {
     }
 
     if (paramDirective) {
-      const rows = [];
-      let varNames = [];
-      const subLines = lines.filter(l => !l.replace(/"[^"]*"/g, "").replace(/\/\/.*$/, "").trim().startsWith("param("));
-      for (let s = 0; s < paramDirective.steps; s++) {
-        const val = paramDirective.start + (s / (paramDirective.steps - 1)) * (paramDirective.end - paramDirective.start);
-        const initEnv = { [paramDirective.varName]: { v: val, d: paramDirective.dim } };
-        const { env } = solveSystem(subLines, initEnv);
-        if (s === 0) varNames = Object.keys(env).filter(k => !k.startsWith("__tmp_"));
-        rows.push(env);
+      var rows = new Array();
+      var varNames = new Array();
+      var subLines = new Array();
+      for (var lIdx = 0; lIdx < lines.length; lIdx++) {
+        var cl = lines[lIdx].replace(/"[^"]*"/g, "").replace(/\/\/.*$/, "").replace(/^\s+|\s+$/g, "");
+        if (cl.indexOf("param(") !== 0) subLines.push(lines[lIdx]);
+      }
+
+      for (var s = 0; s < paramDirective.steps; s++) {
+        var val = paramDirective.start + (s / (paramDirective.steps - 1)) * (paramDirective.end - paramDirective.start);
+        var initEnv = {};
+        initEnv[paramDirective.varName] = { v: val, d: paramDirective.dim };
+        var solvedStep = solveSystem(subLines, initEnv);
+        if (s === 0) {
+          for (var vk in solvedStep.env) {
+            if (solvedStep.env.hasOwnProperty(vk) && vk.indexOf("__tmp_") !== 0) varNames.push(vk);
+          }
+        }
+        rows.push(solvedStep.env);
       }
 
       lastSolvedEnv = rows[rows.length - 1];
-      iterBadge.textContent = `Paramétrico (${paramDirective.steps} pasos)`;
-      solBody.innerHTML = `<div class="status-msg">✓ Tabla Paramétrica generada para <strong>${paramDirective.varName}</strong> (${paramDirective.steps} ejecuciones).</div>`;
+      iterBadge.textContent = "Paramétrico (" + paramDirective.steps + " pasos)";
+      solBody.innerHTML = "<div class=\"status-msg\">✓ Tabla Paramétrica generada para <strong>" + paramDirective.varName + "</strong> (" + paramDirective.steps + " ejecuciones).</div>";
 
-      paramSec.classList.add("visible");
-      document.getElementById("param-title").textContent = `TABLA PARAMÉTRICA: ${paramDirective.varName} de ${smartRound(paramDirective.start)} a ${smartRound(paramDirective.end)}`;
+      paramSec.className = "param-section visible";
+      document.getElementById("param-title").textContent = "TABLA PARAMÉTRICA: " + paramDirective.varName + " de " + smartRound(paramDirective.start) + " a " + smartRound(paramDirective.end);
 
-      let html = `<table class="sol-table"><thead><tr><th>Paso</th>`;
-      varNames.forEach(v => {
-        const dimInfo = identifyDimension(rows[0][v].d);
-        html += `<th>${v} (${dimInfo.sym || "escalar"})</th>`;
-      });
-      html += `</tr></thead><tbody>`;
+      var html = "<table class=\"sol-table\"><thead><tr><th>Paso</th>";
+      for (var hIdx = 0; hIdx < varNames.length; hIdx++) {
+        var dimInfo = identifyDimension(rows[0][varNames[hIdx]].d);
+        html += "<th>" + varNames[hIdx] + " (" + (dimInfo.sym || "escalar") + ")</th>";
+      }
+      html += "</tr></thead><tbody>";
 
-      rows.forEach((r, idx) => {
-        html += `<tr><td style="color:var(--muted);">${idx + 1}</td>`;
-        varNames.forEach(v => {
-          const item = r[v];
-          const dimInfo = identifyDimension(item.d);
-          const siVal = smartRound(item.v * dimInfo.siFactor);
-          html += `<td><span class="col-nat">${smartRound(item.v)} ${dimInfo.sym}</span> <span style="color:var(--muted);font-size:0.74rem;">(${siVal} ${dimInfo.siUnit})</span></td>`;
-        });
-        html += `</tr>`;
-      });
-      html += `</tbody></table>`;
+      for (var rIdx = 0; rIdx < rows.length; rIdx++) {
+        html += "<tr><td style=\"color:var(--muted);\">" + (rIdx + 1) + "</td>";
+        for (var cIdx = 0; cIdx < varNames.length; cIdx++) {
+          var item = rows[rIdx][varNames[cIdx]];
+          var dInfo = identifyDimension(item.d);
+          var siVal = smartRound(item.v * dInfo.siFactor);
+          html += "<td><span class=\"col-nat\">" + smartRound(item.v) + " " + dInfo.sym + "</span> <span style=\"color:var(--muted);font-size:0.74rem;\">(" + siVal + " " + dInfo.siUnit + ")</span></td>";
+        }
+        html += "</tr>";
+      }
+      html += "</tbody></table>";
       document.getElementById("param-table-wrap").innerHTML = html;
       return;
     }
 
-    const { env, passes } = solveSystem(lines);
-    const keys = Object.keys(env).filter(k => !k.startsWith("__tmp_"));
-    renderResultTable(env, passes, `Cálculo completado (${keys.length} resultado${keys.length === 1 ? "" : "s"}).`);
+    var solvedAll = solveSystem(lines);
+    var keys = new Array();
+    for (var k in solvedAll.env) {
+      if (solvedAll.env.hasOwnProperty(k) && k.indexOf("__tmp_") !== 0) keys.push(k);
+    }
+    renderResultTable(solvedAll.env, solvedAll.passes, "Cálculo completado (" + keys.length + " resultado" + (keys.length === 1 ? "" : "s") + ").");
 
   } catch (err) {
     iterBadge.textContent = "Aviso";
-    solBody.innerHTML = `<div class="status-msg info">ℹ ${err.message}</div>`;
+    solBody.innerHTML = "<div class=\"status-msg info\">ℹ " + err.message + "</div>";
   }
 }
 
-
 function renderUnitButtons() {
-  const rowTop = document.getElementById("units-row-top");
-  const rowBottom = document.getElementById("units-row-bottom");
+  var rowTop = document.getElementById("units-row-top");
+  var rowBottom = document.getElementById("units-row-bottom");
   rowTop.innerHTML = "";
   rowBottom.innerHTML = "";
 
-  UNITS_DB.forEach((u, index) => {
-    const btn = document.createElement("button");
-    btn.className = "t-btn unit";
-    btn.style.cssText = "display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 4px;";
-
-    const mainSym = activeSystem === "planck" ? u.sym : u.siUnit;
-    const hintSym = activeSystem === "planck" ? u.siUnit : u.sym;
-
-    btn.innerHTML = `<span>${mainSym}</span><small style="font-size:0.65rem; color:var(--muted); font-weight:400;">${hintSym}</small>`;
-    btn.title = `${u.name}: [${mainSym}] (Equivale a [${hintSym}])`;
-    btn.onclick = () => insertCode(`1 [${mainSym}]`);
-
-    if (index < 10) rowTop.appendChild(btn);
-    else rowBottom.appendChild(btn);
-  });
+  for (var i = 0; i < UNITS_DB.length; i++) {
+    (function(u, index) {
+      var btn = document.createElement("button");
+      btn.className = "t-btn unit";
+      var mainSym = activeSystem === "planck" ? u.sym : u.siUnit;
+      var hintSym = activeSystem === "planck" ? u.siUnit : u.sym;
+      btn.innerHTML = "<span>" + mainSym + "</span><small style=\"font-size:0.65rem; color:var(--muted); font-weight:400;\">" + hintSym + "</small>";
+      btn.title = u.name + ": [" + mainSym + "] (Equivale a [" + hintSym + "])";
+      btn.onclick = function() { insertCode("1 [" + mainSym + "]"); };
+      if (index < 10) rowTop.appendChild(btn);
+      else rowBottom.appendChild(btn);
+    })(UNITS_DB[i], i);
+  }
 }
 
-document.getElementById("system-select").onchange = function() {
-  activeSystem = this.value;
-  const badge = document.getElementById("sys-badge");
-  if (badge) {
-    badge.textContent = activeSystem === "planck" ? "v5 · PLANCK NATURALIZADO" : "v5 · NORMAL SI (EES CLÁSICO)";
-  }
-  document.getElementById("code-editor").value = "";
-  document.getElementById("quick-input").value = "";
-  lastSolvedEnv = null;
-  document.getElementById("param-section").classList.remove("visible");
-  document.getElementById("iter-badge").textContent = "Listo";
-  document.getElementById("solution-body").innerHTML = `<div class="status-msg">Teclado cambiado a <strong>${activeSystem === "planck" ? "Planck e⁰" : "Normal SI"}</strong>.</div>`;
-  renderUnitButtons();
-};
-
-renderUnitButtons();
-
-document.querySelectorAll(".t-btn[data-ins]").forEach(btn => {
-  btn.onclick = () => insertCode(btn.dataset.ins);
-});
-
 function insertCode(str) {
-  const mode = document.getElementById("mode-select").value;
-  const targetInput = mode === "quick"
-    ? document.getElementById("quick-input")
-    : document.getElementById("code-editor");
-  const s = targetInput.selectionStart, e = targetInput.selectionEnd, t = targetInput.value;
+  var mode = document.getElementById("mode-select").value;
+  var targetInput = mode === "quick" ? document.getElementById("quick-input") : document.getElementById("code-editor");
+  var s = targetInput.selectionStart;
+  var e = targetInput.selectionEnd;
+  var t = targetInput.value;
   targetInput.value = t.slice(0, s) + str + t.slice(e);
   targetInput.focus();
   targetInput.selectionStart = targetInput.selectionEnd = s + str.length;
 }
 
 function getTemplate(type) {
-  const isPlanck = activeSystem === "planck";
+  var isPlanck = activeSystem === "planck";
   if (type === "ees") {
     return isPlanck
-      ? `E_cinetica = 0.5 * masa * vel^2\nE_cinetica = 100 [e]\nmasa = 8 [μ]\npotencia = E_cinetica / 2 [t]`
-      : `E_cinetica = 0.5 * masa * vel^2\nE_cinetica = 100 [J]\nmasa = 8 [kg]\npotencia = E_cinetica / 2 [s]`;
+      ? "E_cinetica = 0.5 * masa * vel^2\nE_cinetica = 100 [e]\nmasa = 8 [μ]\npotencia = E_cinetica / 2 [t]"
+      : "E_cinetica = 0.5 * masa * vel^2\nE_cinetica = 100 [J]\nmasa = 8 [kg]\npotencia = E_cinetica / 2 [s]";
   }
   if (type === "matlab") {
     return isPlanck
-      ? `m = 10 [μ]\nfuerza_peso = m * g_tierra\ntrabajo = integ(fuerza_peso, x, 0 [d], 5 [d])\nv_final = √(2 * trabajo / m)`
-      : `m = 10 [kg]\nfuerza_peso = m * g_tierra\ntrabajo = integ(fuerza_peso, x, 0 [m], 5 [m])\nv_final = √(2 * trabajo / m)`;
+      ? "m = 10 [μ]\nfuerza_peso = m * g_tierra\ntrabajo = integ(fuerza_peso, x, 0 [d], 5 [d])\nv_final = √(2 * trabajo / m)"
+      : "m = 10 [kg]\nfuerza_peso = m * g_tierra\ntrabajo = integ(fuerza_peso, x, 0 [m], 5 [m])\nv_final = √(2 * trabajo / m)";
   }
   if (type === "param") {
     return isPlanck
-      ? `m = 4 [μ]\nE = 0.5 * m * v^2\nparam(v, 1 [v], 10 [v], 5)`
-      : `m = 4 [kg]\nE = 0.5 * m * v^2\nparam(v, 1 [m/s], 10 [m/s], 5)`;
+      ? "m = 4 [μ]\nE = 0.5 * m * v^2\nparam(v, 1 [v], 10 [v], 5)"
+      : "m = 4 [kg]\nE = 0.5 * m * v^2\nparam(v, 1 [m/s], 10 [m/s], 5)";
+  }
+  if (type === "relatividad") {
+    return isPlanck
+      ? "m = 1 [μ]\nE_reposo = m * c_luz^2"
+      : "m = 1 [kg]\nE_reposo = m * c_luz^2";
   }
   return "";
+}
+
+document.getElementById("system-select").onchange = function() {
+  activeSystem = this.value;
+  var badge = document.getElementById("sys-badge");
+  if (badge) badge.textContent = activeSystem === "planck" ? "SERIE G · ESCALA e⁰" : "NORMAL SI (EES CLÁSICO)";
+  document.getElementById("code-editor").value = "";
+  document.getElementById("quick-input").value = "";
+  lastSolvedEnv = null;
+  document.getElementById("param-section").className = "param-section";
+  document.getElementById("iter-badge").textContent = "Listo";
+  document.getElementById("solution-body").innerHTML = "<div class=\"status-msg\">Teclado cambiado a <strong>" + (activeSystem === "planck" ? "Planck e⁰" : "Normal SI") + "</strong>.</div>";
+  renderUnitButtons();
+};
+
+var tBtns = document.querySelectorAll(".t-btn[data-ins]");
+for (var tb = 0; tb < tBtns.length; tb++) {
+  (function(btn) {
+    btn.onclick = function() { insertCode(btn.getAttribute("data-ins")); };
+  })(tBtns[tb]);
 }
 
 document.getElementById("template-select").onchange = function() {
   if (!this.value) return;
   document.getElementById("mode-select").value = "editor";
-  document.getElementById("mode-select").dispatchEvent(new Event("change"));
+  document.getElementById("quick-calc-box").className = "quick-calc-box";
+  document.getElementById("editor-pane").style.display = "flex";
+  document.getElementById("workspace").style.gridTemplateColumns = "1.15fr 1fr";
   document.getElementById("code-editor").value = getTemplate(this.value);
   this.value = "";
   runScript();
 };
 
-
-const STORAGE_KEY = "motorPlanck_sesiones_v5";
+var STORAGE_KEY = "planck_e0_sessions_v1";
 
 function refreshSessionsDropdown() {
-  const sel = document.getElementById("saved-sessions");
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  sel.innerHTML = `<option value="">-- Modelos guardados (${Object.keys(data).length}) --</option>`;
-  Object.keys(data).forEach(name => {
-    const opt = document.createElement("option");
-    opt.value = name;
-    opt.textContent = name;
-    sel.appendChild(opt);
-  });
+  var sel = document.getElementById("saved-sessions");
+  var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  var count = 0;
+  for (var k in data) { if (data.hasOwnProperty(k)) count++; }
+  sel.innerHTML = "<option value=\"\">-- Modelos guardados (" + count + ") --</option>";
+  for (var name in data) {
+    if (data.hasOwnProperty(name)) {
+      var opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      sel.appendChild(opt);
+    }
+  }
 }
 
-document.getElementById("btn-save-session").onclick = () => {
-  const code = document.getElementById("code-editor").value.trim();
+
+
+
+
+document.getElementById("btn-save-session").onclick = function() {
+  var code = document.getElementById("code-editor").value.replace(/^\s+|\s+$/g, "");
   if (!code) return alert("Escribe primero tus ecuaciones en el editor.");
-  const name = prompt("Nombre para guardar este modelo:");
-  if (!name || !name.trim()) return;
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  data[name.trim()] = code;
+  var name = prompt("Nombre para guardar este modelo:");
+  if (!name || !name.replace(/^\s+|\s+$/g, "")) return;
+  var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  data[name.replace(/^\s+|\s+$/g, "")] = code;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   refreshSessionsDropdown();
-  document.getElementById("saved-sessions").value = name.trim();
+  document.getElementById("saved-sessions").value = name.replace(/^\s+|\s+$/g, "");
 };
 
 document.getElementById("saved-sessions").onchange = function() {
   if (!this.value) return;
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
   if (data[this.value]) {
     document.getElementById("mode-select").value = "editor";
-    document.getElementById("mode-select").dispatchEvent(new Event("change"));
+    document.getElementById("quick-calc-box").className = "quick-calc-box";
+    document.getElementById("editor-pane").style.display = "flex";
+    document.getElementById("workspace").style.gridTemplateColumns = "1.15fr 1fr";
     document.getElementById("code-editor").value = data[this.value];
     runScript();
   }
 };
 
-document.getElementById("btn-del-session").onclick = () => {
-  const sel = document.getElementById("saved-sessions");
+document.getElementById("btn-del-session").onclick = function() {
+  var sel = document.getElementById("saved-sessions");
   if (!sel.value) return;
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
   delete data[sel.value];
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   refreshSessionsDropdown();
 };
 
-document.getElementById("btn-export-txt").onclick = () => {
-  const code = document.getElementById("code-editor").value.trim();
+document.getElementById("btn-export-txt").onclick = function() {
+  var code = document.getElementById("code-editor").value.replace(/^\s+|\s+$/g, "");
   if (!lastSolvedEnv && !code) return alert("No hay resultados para exportar todavía.");
-  let report = "=== REPORTE MOTOR HÍBRIDO (PLANCK NATURALIZADO e⁰) ===\n\n";
+  var report = "=== REPORTE SERIE G · MOTOR PLANCK NATURALIZADO (e⁰) ===\n\n";
   report += "--- ECUACIONES ---\n" + (code || document.getElementById("quick-input").value) + "\n\n";
   if (lastSolvedEnv) {
     report += "--- RESULTADOS (3 ESCALAS) ---\n";
-    Object.keys(lastSolvedEnv).filter(k => !k.startsWith("__tmp_")).forEach(k => {
-      const { v, d } = lastSolvedEnv[k];
-      const info = identifyDimension(d);
-      const siVal = v * info.siFactor;
-      report += `${k} (${info.name}): ${smartRound(v)} ${info.sym}  |  SI: ${smartRound(siVal)} ${info.siUnit}\n`;
-    });
+    for (var k in lastSolvedEnv) {
+      if (lastSolvedEnv.hasOwnProperty(k) && k.indexOf("__tmp_") !== 0) {
+        var item = lastSolvedEnv[k];
+        var info = identifyDimension(item.d);
+        var siVal = item.v * info.siFactor;
+        report += k + " (" + info.name + "): " + smartRound(item.v) + " " + info.sym + "  |  SI: " + smartRound(siVal) + " " + info.siUnit + "\n";
+      }
+    }
   }
-  const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
-  const a = document.createElement("a");
+  var blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "calculo_planck.txt";
+  a.download = "calculo_planck_e0.txt";
   a.click();
 };
 
 document.getElementById("mode-select").onchange = function() {
-  const isQuick = this.value === "quick";
-  document.getElementById("quick-calc-box").classList.toggle("active", isQuick);
+  var isQuick = this.value === "quick";
+  document.getElementById("quick-calc-box").className = isQuick ? "quick-calc-box active" : "quick-calc-box";
   document.getElementById("editor-pane").style.display = isQuick ? "none" : "flex";
   document.getElementById("workspace").style.gridTemplateColumns = isQuick ? "1fr" : "1.15fr 1fr";
-  document.getElementById("param-section").classList.remove("visible");
+  document.getElementById("param-section").className = "param-section";
   document.getElementById("iter-badge").textContent = "Listo";
-  document.getElementById("solution-body").innerHTML = `<div class="status-msg">Listo para calcular.</div>`;
+  document.getElementById("solution-body").innerHTML = "<div class=\"status-msg\">Listo para calcular.</div>";
   if (isQuick) document.getElementById("quick-input").focus();
 };
 
@@ -1091,30 +1455,34 @@ document.getElementById("round-select").onchange = function() {
 document.getElementById("btn-run").onclick = runScript;
 document.getElementById("btn-quick-run").onclick = runQuickCalc;
 
-document.getElementById("btn-clear").onclick = () => {
+document.getElementById("btn-clear").onclick = function() {
   document.getElementById("code-editor").value = "";
   document.getElementById("quick-input").value = "";
-  document.getElementById("solution-body").innerHTML = `<div class="status-msg">Limpio.</div>`;
-  document.getElementById("param-section").classList.remove("visible");
+  document.getElementById("solution-body").innerHTML = "<div class=\"status-msg\">Limpio.</div>";
+  document.getElementById("param-section").className = "param-section";
   document.getElementById("iter-badge").textContent = "Listo";
   lastSolvedEnv = null;
 };
 
-document.getElementById("code-editor").addEventListener("keydown", e => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-    e.preventDefault();
+document.getElementById("code-editor").onkeydown = function(e) {
+  e = e || window.event;
+  if ((e.ctrlKey || e.metaKey) && e.keyCode === 13) {
+    if (e.preventDefault) e.preventDefault();
     runScript();
   }
-});
+};
 
-document.getElementById("quick-input").addEventListener("keydown", e => {
-  if (e.key === "Enter") {
-    e.preventDefault();
+document.getElementById("quick-input").onkeydown = function(e) {
+  e = e || window.event;
+  if (e.keyCode === 13) {
+    if (e.preventDefault) e.preventDefault();
     runQuickCalc();
   }
-});
+};
 
+renderUnitButtons();
 refreshSessionsDropdown();
 </script>
 </body>
 </html>
+
