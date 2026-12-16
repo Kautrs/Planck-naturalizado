@@ -1,8 +1,17 @@
-# MOTOR PLANCK NATURALIZADO ($e^0$) · Solver Implícito & Análisis Dimensional 7D
+# 🟪 RUMPGESTKERLAGT // MOTOR PLANCK NATURALIZADO ($e^0$) · SOLVER SERIE G
 
-> **Producto Mínimo Viable (PMV)** de ingeniería física y metrología teórica para las **Series G**: un entorno de resolución de ecuaciones implícitas (estilo EES) y cálculo simbólico-numérico (estilo MATLAB) que opera de forma nativa sobre **unidades de Planck escaladas a escala humana ($e^0$)**.
+> **PROTOCOLO DE CANON ABIERTO (CC0 — DOMINIO PÚBLICO):**  
+> *Base histórica fija de Rumptkgest (1890–1929); libre expansión a partir de 1930. Entorno de cálculo simbólico-numérico, solver implícito y documentación liberados bajo Dominio Público (CC0 1.0).*
+
+## 🧭 Propósito Ideológico y Técnico (Metrología Fundamental sin Constantes Arbitrarias)
+**«Las unidades de medida no deben depender de un meridiano terrestre ni de un cilindro de platino, sino de las constantes fundamentales del universo escaladas a medida humana.»**  
+Dentro de la reforma metrológica de las **Series G** de Rumptkgest, el **Motor Planck Naturalizado ($e^0$)** resuelve el principal obstáculo de las unidades naturales de Planck: sus exponentes extremos ($10^{-35}\text{ m}$ o $10^{-44}\text{ s}$). Al reescalar las unidades fundamentales a escala humana ($e^0$), este entorno permite resolver sistemas de ecuaciones implícitas (estilo *EES*), cálculo simbólico-numérico (estilo *MATLAB*), tablas paramétricas y análisis dimensional 7D operando directamente sobre la física pura.
+
+* **Motor Interactivo en Vivo:** [https://kautrs.github.io/Planck-naturalizado/](https://kautrs.github.io/Planck-naturalizado/)
+* **Folio de Referencia:** `DOC-MET-02.0` · Estándar de Ingeniería de Cero Error.
 
 ---
+
 
 ## 1. Tesis Metrológica
 
